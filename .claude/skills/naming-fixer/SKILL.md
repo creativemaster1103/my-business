@@ -25,6 +25,20 @@ stop (step 3).
 
 It also does not touch the Hook/Body/CTA tables, AD INSPO, the icon, or any other brief.
 
+### Forward-only
+
+**The convention applies from now on and to the batches ahead. Briefs already named are left
+alone.** Do not go back over the library looking for names to repair, do not offer to, and do
+not flag an old brief's names as wrong in passing — whatever they carry, the cuts are already
+exported and the folders already made under them. Renaming them costs the editor a hunt and
+buys nothing.
+
+Older names will not match the current format — a Batch name carrying `VID` and a date, a file
+name missing the Landing Page, a `1Ab-Z3` variant token from before TEEP Stage and Valence Zone
+were dropped. That is history, not a backlog.
+
+Only fix an older brief when Mark names its Creative ID and asks for it.
+
 ## Run it
 
 ```
