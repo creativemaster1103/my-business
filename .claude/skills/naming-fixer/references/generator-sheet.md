@@ -118,3 +118,12 @@ reads `Off-ramper`. The sheet's casing wins for file names; paste what it gives 
 
 The formula runs on every output row whether or not its input exists, so rows past the last
 real variant show a skeleton (`___-________`) or a fragment. Expected. Take only the first N.
+
+## Read-only
+
+**Never write to this sheet.** No clearing rows, no filling inputs. The input rows are Mark's
+working scratchpad and clearing them destroys what he had there — the fixer did exactly that on
+its first run and wiped a set of HPT110 inputs.
+
+Names are built from the formats above and checked against the worked examples. Read the sheet
+when the reference needs verifying; never to generate.

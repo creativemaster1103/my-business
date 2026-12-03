@@ -64,7 +64,7 @@ shares the ID → list them with their Concept Names and ask which one, rather t
 | `C` Date | step 5 |
 | `D` Concept name | `Concept Name`, **verbatim**, the whole title |
 | `E` Hook Variation | `1`…`N` |
-| `F` Self Variation/Awareness | step 5 |
+| `F` Self Variation/Awareness | `Awareness` — the letter, `A`–`E` (step 5 if unset) |
 | `G` TEEP Stage | leave blank — the property was removed from the database on 2026-12-03 |
 | `H` Valence Zone | leave blank — no such property |
 | `I` Product | `Product` |
@@ -84,40 +84,53 @@ the schema the query returns, trust the schema and say so in the report.
 **Use the title verbatim in `D`.** Shortening `Stay Away Warning - Iteration (Kenzie Williams)`
 to `Stay Away Warning` is how a page ends up with a file name and a folder name that disagree.
 
-**Stop rule.** If any of `Concept Name`, `Product`, `Content Type`, `Avatar`, `Offer`,
-`Category`, `Strategist`, `Editor`, `Landing Page` is empty, do not generate anything. An empty
-input produces a name with a hole in it (`..._Mark__NA_...`) that looks like a name and sorts
-wrongly. Report exactly which properties are blank, say the fix is blocked until Mark fills
-them in Notion, and stop. Do not fill them yourself and do not substitute a default.
+**Blank `Offer` → `NA` in the name.** House convention, and `NA` is a real option on the
+property. Do not stop for it and do not write it into Notion — use it in the name, and note in
+the report that the name says `NA` while the property is still empty.
+
+**Stop rule.** If any of `Concept Name`, `Product`, `Content Type`, `Avatar`, `Category`,
+`Strategist`, `Editor`, `Landing Page` is empty, do not generate anything. An empty input
+produces a name with a hole in it (`..._High Performer__Iteration_...`) that looks like a name
+and sorts wrongly. Report exactly which properties are blank, say the fix is blocked until Mark
+fills them in Notion, and stop. Do not fill them yourself and do not substitute a default.
+`Offer` is the one exception, above.
 
 ### 4. Count the variants
 
 **N = the number of data rows in the HOOK table**, header excluded. One cut per hook, one file
 name per cut.
 
-- No HOOK table, or its rows are all empty → fall back to the number of **filled** file-name
-  rows already on the page. If that is zero too, stop and ask how many variants the brief is
-  for.
+**Three is the house standard.** When the HOOK table has filled rows, N is that count. When it
+does not, N = 3.
 
-  **A brief straight from the template is not a naming bug.** Empty naming tables, an empty
-  HOOK table and `- 1` under Creative Brief Instruction mean the brief has not been written
-  yet. The five blank rows under *File naming* are the template's default, not a request for
-  five cuts — do not read a variant count out of them. Say the brief is empty and stop; there
-  is nothing to fix until the hooks exist.
+Never read a count out of blank rows. The template leaves four empty rows in the HOOK table and
+five under *File naming*; those are defaults, not a request for four or five cuts.
+
+**An unwritten brief still gets its names.** Empty naming tables, an empty HOOK table and `- 1`
+under Creative Brief Instruction mean the brief has not been written yet — generate the three
+names anyway. The editor needs the Batch name, the Folder name and the file names regardless of
+whether the hooks have landed, and filling them is the whole job. Never leave any of the three
+blank.
 - The sheet computes **at most 5** names per pass. N > 5 → generate the first five, run the
   sheet again for the rest, and say in the report that it took two passes.
 
 If the current page has a different number of file-name rows than N, that mismatch *is* the bug
 being fixed — note it in the report.
 
-### 5. The two fields Notion does not store
+### 5. The awareness letter and the date
 
-The awareness letter (the `A` in `1A`) and the date are not Notion properties. Reuse what the
-page already carries; default only when it carries nothing.
+**Letter** — the `A` in `1A`. The `Awareness` property (`A`–`E`, added 2026-12-03) is the
+source of truth. Use it whenever it is set.
 
-**Letter** — read it from the existing file-name rows, the character after the variation digit.
-All rows agree → use it. The page has none, or they disagree → default to `A` and say so in the
-report.
+It wins over the letter already in the page's file names. If the two disagree, the names are
+what is being fixed — regenerate with the property's letter and **call the change out in the
+report**, because any cut already exported under the old letter needs renaming. Note that the
+letter only appears in the file names; the Batch and Folder names do not carry it, so a Drive
+folder made from this brief keeps its name.
+
+`Awareness` unset → fall back the old way: take the letter from the existing file-name rows
+(the character after the variation digit). They agree → use it. None, or they disagree →
+default to `A`. Either way say in the report that the property was empty, so Mark can set it.
 
 **Date** — `MMDDYY`, read from the end of the existing names. None there → use the brief's
 created date (the date part of `createdTime`) and say so.
@@ -125,45 +138,32 @@ created date (the date part of `createdTime`) and say so.
 **Never change a date that is already on the page.** The editor may already have a folder on
 Drive under that name; a stale date costs nothing, a renamed folder costs a hunt.
 
-### 6. Generate the strings
+### 6. Build the strings
 
-Video → worksheet `0`. Statics → worksheet `865461764`, which has a different layout *and a
-different segment order*; read `references/generator-sheet.md` before running one.
+> **Notion is the only thing this skill writes to. Never write to the generator sheet** — no
+> clearing its rows, no filling its inputs, nothing. Those rows are Mark's working scratchpad
+> and clearing them destroys whatever he had in there. (This rule exists because the fixer did
+> exactly that on its first run and wiped a set of HPT110 inputs.) Reading the sheet is fine.
 
-1. **Clear the input rows first, every time.**
+Build the names from the format in `references/generator-sheet.md`, which was read live from
+the sheet's own output:
 
-   ```
-   google_sheets_clear_spreadsheet_row_s   spreadsheet 1LqXRQXs4WyGptVOmvsk1JIH1UnfyBExIC2Ls-rtBhL8
-                                           worksheet "0"   row "2-18"
-   ```
+```
+File/Ad name  <ID>_<Format>_<Concept>_<Var><Awareness>_<Product>_<ContentType>_<Avatar>_<Offer>_<Category>_<Strategist>_<Editor>_<LandingPage>_<MMDDYY>
+Batch name    <ID>_<Concept>_<Product>_<ContentType>_<Avatar>_<Offer>_<Category>_<Strategist>_<Editor>
+Folder name   <ID>_<Concept>_<Product>
+```
 
-   Clearing is not optional and an empty string is not a substitute: passing `""` through
-   `update_row_lines` is ignored, and the sheet's fill-down then repopulates the row and
-   generates variants nobody asked for. Only `clear_spreadsheet_row_s` actually clears.
+Statics put the date before the Landing Page instead of after — see the reference.
 
-2. **Write rows `2` … `N+1`** with `google_sheets_update_spreadsheet_row_s`, one row per
-   variant, `COL$E` = `1`…`N`, every other column the same across rows.
+Before writing, check the built string against the worked examples in the reference segment by
+segment. The Batch name takes no `VID` and no date; the Folder name is three fields only.
 
-   **Write the date with a leading apostrophe — `'120126`.** Without it Sheets reads the value
-   as the number `120126`, and a single-digit month loses its leading zero: `082926` silently
-   becomes `82926` and ships in the file name.
-
-3. **Read the output back after the write** — never assume it.
-
-   ```
-   google_sheets_get_data_range   worksheet "0"   a1_range "A19:A30"
-   ```
-
-   Row 20 onwards are the file/ad names, row 29 is the Batch name, row 30 is the Folder name.
-   Take only the first N name rows; the rows past N show the formula running on empty input
-   (`___-________` or a fragment) and are expected noise, not output.
-
-   Check row 20 still carries its leading zero before going further.
-
-4. **Paste verbatim.** If a string looks wrong, the input was wrong — fix the input, re-run,
-   re-read. Never hand-edit a generated string, and never "correct" its casing back to match
-   Notion: the sheet writes `Off-Ramper` where the Notion property says `Off-ramper`, and the
-   sheet wins for file names.
+**What this costs.** The sheet used to be the proof that a name was right. Building by hand
+means a change to its formula will not announce itself — it will quietly produce wrong names.
+So when a name looks off, or a new property shows up on the database, **read** the sheet's
+output rows (`A19:A30` on worksheet `0`) and bring the reference back into step before
+trusting this step again.
 
 ### 7. Write the tables back
 
@@ -187,12 +187,16 @@ Nothing else.
 
 ## Guardrails
 
-- **Properties are read-only.** Blank or wrong, report it; never write it.
-- **Verbatim from the sheet.** No hand-built strings, no casing corrections, no truncated
-  concept names.
-- **One file-name row per hook.** A row with no hook, or a hook with no row, means the editor
-  delivers the wrong number of cuts.
+- **Notion is the only write target.** Never write to the generator sheet, and never to any
+  other brief.
+- **Properties are read-only too.** Blank or wrong, report it; never write it. Blank `Offer`
+  becomes `NA` in the name only.
+- **Three names, always filled.** Batch name, Folder name, file names. Leaving any of the three
+  blank is the failure this skill exists to prevent.
+- **Never truncate the concept name**, and never "correct" a value's casing — the Notion
+  property's spelling goes in as it stands.
+- **One file-name row per hook**, or three when there are no hooks yet. A row with no hook, or
+  a hook with no row, means the editor delivers the wrong number of cuts.
 - **Never move a date that is already on the page.**
-- **Clear before writing, read after writing.** Both have burned this pipeline before.
 - Video and static name formats are **not** interchangeable — they differ in the last two
   segments.
