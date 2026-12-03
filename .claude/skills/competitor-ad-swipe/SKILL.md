@@ -278,8 +278,9 @@ briefs into the pipeline themselves. Follow `references/notion-map.md` exactly.
    `HPT<n>` and increment it, zero-padded to three digits (`HPT084` → `HPT085`). Numbers are
    sequential house IDs, unrelated to the source ad.
 2. Create the page with the Hook/Body/CTA table layout the template uses.
-3. Fill the strategy fields (Avatar, TEEP Stage, Self Targeting, Valence Zone) from your step-5
-   analysis — these are the fields the team filters on, so an unfilled brief is an invisible one.
+3. Fill the strategy fields (Avatar, TEEP Stage, Category, Offer, Landing Page) from your
+   step-5 analysis — these are the fields the team filters on, so an unfilled brief is an
+   invisible one, and the generator cannot build a file name without them.
 4. **Four hook variants per brief, always.**
 
    > **The arithmetic: 5 concepts = 5 briefs = 5 `HPT` numbers, and each one carries exactly

@@ -4,77 +4,26 @@ The file names in every brief are produced by **Mark's Naming Convention Generat
 reconstructing the format by hand. Reconstruction is how you ship a filename that looks right
 and is wrong.
 
-| | |
-|---|---|
-| Spreadsheet | `1LqXRQXs4WyGptVOmvsk1JIH1UnfyBExIC2Ls-rtBhL8` |
-| Worksheet (video) | `0` — "Video Naming Convention" |
-| Worksheet (static) | `865461764` — "Static Naming Convention" |
-| Zapier app | Google Sheets, connection `mark@hoolest.com` |
+> **The sheet's layout, both output formats and the traps live in one place:**
+> `.claude/skills/naming-fixer/references/generator-sheet.md`.
+> Read it before writing to the sheet. Do not keep a second copy of the format here — the two
+> drifted apart once already, and the stale copy was the one being followed.
 
-The Google Drive connector is read-only for content, so all writes go through Zapier.
+Short version: spreadsheet `1LqXRQXs4WyGptVOmvsk1JIH1UnfyBExIC2Ls-rtBhL8`, worksheet `0` for
+video. Clear the input rows, write one row per hook variant, read rows 20–24 (file names), 29
+(batch) and 30 (folder) back, paste verbatim.
 
-## Sheet layout
+## Defaults this pipeline sets
 
-| Range | What |
-|---|---|
-| Row 1 | Headers |
-| Rows 2-16 | **Inputs**, one row per variation |
-| Rows 20-24 | **Output** — file/ad names, max 5 |
-| Row 29 col A | **Output** — Batch name |
-| Row 30 col A | **Output** — Folder name |
+Content Type `AI VO`, Editor `JM`, Strategist `Mark`.
 
-Input columns, in order:
+**Set them in both places.** They go into the Notion properties *and* the spreadsheet row.
+Changing one without the other leaves the filename disagreeing with the database.
 
-```
-A Creative ID   B Format      C Date (MMDDYY)  D Concept name  E Variation
-F Self Variation  G TEEP Stage  H Valence Zone  I Product      J Content Type
-K Avatar        L Offer       M Category       N Strategist    O Editor
-```
+`Landing Page` is a required input — the video file name carries it. Pick the one the rewrite
+actually points at; there is no sensible default.
 
-Defaults: `J` Content Type = **`AI VO`**, `O` Editor = **`JM`**, `N` Strategist = `Mark`.
-These must match the Notion properties exactly — the two are set together or the filename and
-the database disagree.
+## If a brief's names come out wrong
 
-`F` and `G` take the **letter only** — `A - Actual Self` → `A`, `b - Exploration` → `b`. They
-concatenate in the output as `1Ab-Z3`, which is why both matter and why TEEP Stage is easy to
-lose: it appears nowhere else in the string.
-
-## Procedure
-
-1. **Clear rows 6-16** with `google_sheets_clear_spreadsheet_row_s`, `row: "6-16"`. Do this
-   first, every run. Stale rows from the previous brief will otherwise generate extra file
-   names for a concept that no longer exists.
-2. **Write rows 2-5** with `google_sheets_update_spreadsheet_row_s`, one row per hook variant,
-   `COL$E` = 1..4.
-3. **Read rows 20-24 and 29-30** with `google_sheets_get_data_range`.
-4. **Paste those strings verbatim** into the brief's naming tables. Do not adjust them, even if
-   one looks wrong — if it looks wrong, the inputs were wrong; fix those and re-read.
-
-## The sheet normalises some values
-
-It returned `Off-Ramper` for the `Off-ramper` that Notion's Avatar property uses. The sheet's
-casing wins for filenames — paste what it gives you rather than "correcting" it back to match
-Notion.
-
-Read the output back **after** the write, never assume it. A read taken while the sheet is being
-edited in the browser can catch a half-applied state: one run here briefly returned `New` for a
-`Category` that was `Adaptation` moments later.
-
-## Two traps, both learned the hard way
-
-**The date loses its leading zero.** Writing `082926` lets Sheets coerce it to the number
-`82926`, and the filename silently ends `_82926`. Write it as `'082926` — the leading apostrophe
-forces text. Always re-read row 20 to confirm the zero survived.
-
-**Empty strings do not clear cells.** Passing `""` through `update_row_lines` is ignored, and
-the sheet's fill-down then repopulates the row, generating variations you did not ask for. Only
-`clear_spreadsheet_row_s` actually clears.
-
-Row 24 reads `___-________` when only four variations are filled. That is the formula running on
-an empty row — expected, ignore it.
-
-## Statics
-
-Same sheet, worksheet `865461764`, `IMG` instead of `VID`. Note statics use an **uppercase** TEEP
-letter (`1bD-Z2`) where video uses lowercase (`1Ab-Z3`). Take the case from the sheet rather than
-assuming.
+Do not patch them by hand. Run `/naming-fixer <Creative ID>`, which rebuilds both naming tables
+from the sheet and reports what changed.

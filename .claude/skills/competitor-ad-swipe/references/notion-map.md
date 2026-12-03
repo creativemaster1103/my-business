@@ -44,10 +44,9 @@ of rows.
 | `Format` | `VID` |
 | `Status` | `Conceptualizing`, or `Brief In progress` if the script is complete |
 | `Strategist` | `Mark` |
-| `Avatar` | from analysis — `Wired Lifer` / `Sleep Struggler` / `HRV Hunter` / `Off-ramper` / `Multi` |
-| `TEEP Stage` | `a - Trigger` / `b - Exploration` / `c - Evaluation` / `d - Purchase` (lowercase letters in this DB) |
-| `Self Targeting` | `A - Actual Self` / `B - Ideal Self` / `C - Ought Self` |
-| `Valence Zone` | Zone 1–4, matching the emotional register of the swiped ad |
+| `Avatar` | from analysis — `High Performer` / `Self Rescuer` / `Wired Lifer` / `Sleep Struggler` / `HRV Hunter` / `Off-Ramper` / `Multi` |
+| `TEEP Stage` | `a - Trigger` / `b - Exploration` / `c - Evaluation` / `d - Purchase` (lowercase letters in this DB). Optional — it no longer reaches the file name. |
+| `Landing Page` | the page the rewrite points at. **Required** — the video file name carries it. |
 | `Event` | `Evergreen` unless the source ad is clearly seasonal |
 | `Offer` | `NA` unless the rewrite carries a specific offer |
 | `Content Type` | **defaults to `AI VO`** — production method, not framework. Only change it if the user says so. Must match the spreadsheet's value exactly, since it goes into filenames. |
@@ -64,51 +63,32 @@ they carry the team's file-naming convention and the editor works from them. Nev
 **Source of truth:** Mark's [Naming Convention Generator](https://docs.google.com/spreadsheets/d/1LqXRQXs4WyGptVOmvsk1JIH1UnfyBExIC2Ls-rtBhL8/edit),
 "Video Naming Convention" tab. File id `1LqXRQXs4WyGptVOmvsk1JIH1UnfyBExIC2Ls-rtBhL8`.
 
-**Generate the strings in that sheet each run** — see `references/naming-generator.md` for the
-Zapier procedure. The format below is documentation; the sheet's output is the truth, and if
-they ever disagree the sheet wins.
+**Generate the strings in that sheet each run.** The sheet's output is the truth. Its layout,
+both output formats, and the traps are documented in one place —
+`.claude/skills/naming-fixer/references/generator-sheet.md`. Read that; do not keep a second
+copy of the format here, because the copy that goes stale is the one that gets followed.
 
-Its input columns, in order:
-
-```
-Creative ID, Format, Date, Concept name, Variation, Self Variation,
-TEEP Stage, Valence Zone, Product, Content Type, Avatar, Offer,
-Category, Strategist, Editor
-```
-
-Its three outputs:
+The shape, for orientation only:
 
 ```
-File/Ad name  <CreativeID>_<Format>_<Concept>_<Var><Self><TEEP>-<Zone>_<Product>_<ContentType>_<Avatar>_<Offer>_<Category>_<Strategist>_<Editor>_<MMDDYY>
-Batch name    <CreativeID>_<Concept>_<Product>_<ContentType>_<Avatar>_<Offer>_<Category>_<Strategist>_<Editor>
-Folder name   <CreativeID>_<Concept>_<Product>
+File/Ad name  <ID>_<Format>_<Concept>_<Var><Awareness>_<Product>_<ContentType>_<Avatar>_<Offer>_<Category>_<Strategist>_<Editor>_<LandingPage>_<MMDDYY>
+Batch name    <ID>_<Concept>_<Product>_<ContentType>_<Avatar>_<Offer>_<Category>_<Strategist>_<Editor>
+Folder name   <ID>_<Concept>_<Product>
 ```
 
-**The variant token is four separate fields, not two.** `1Ab-Z3` reads as:
+Two things that catch people out:
 
-| Part | From | Note |
-|---|---|---|
-| `1` | Variation | 1-indexed, one per hook variant |
-| `A` | Self Targeting | letter only — `A - Actual Self` → `A` |
-| `b` | **TEEP Stage** | letter only, lowercase for video — `b - Exploration` → `b` |
-| `Z3` | Valence Zone | zone number |
+- **The Batch name carries no `VID` and no date.** A batch name that looks like a file name
+  with the variant token removed is wrong.
+- **Statics put the date before the Landing Page; video puts it last.** The tabs are not
+  interchangeable.
 
-Do **not** read `Ab` as an abbreviation of the self-targeting name. `A` and `b` are two
-different properties jammed together, and TEEP Stage is easy to miss because it appears nowhere
-else in the string. Getting this wrong produces a filename that looks plausible and sorts
-wrongly.
+The variant token is variation + awareness only — `1A`, `2C`. Older briefs show `1Ab-Z3`, with
+TEEP Stage and Valence Zone jammed in; the sheet dropped both from the video output and the
+database no longer has those two properties at all.
 
-Live example from the generator:
-
-```
-HPT085_VID_Test Zap_1Bd-Z3_VeRelief Prime_AI VO_Multi_NA_New_Mark_JM_082726
-HPT085_Test Zap_VeRelief Prime_AI VO_Multi_NA_New_Mark_JM
-HPT085_Test Zap_VeRelief Prime
-```
-
-Statics use the same shape with `IMG` and an uppercase TEEP letter
-(`HPT047_IMG_Labor Day Sale Bundle_1bD-Z2_...`), so do not assume a fixed case — take the
-letter as the sheet writes it for that format.
+If a brief's names come out wrong, run `/naming-fixer <Creative ID>` rather than patching the
+strings by hand.
 
 ### Body structure
 

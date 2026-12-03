@@ -49,10 +49,30 @@ Enable all four in the chat's connector settings before the first run:
 Direct HTTPS to `trendtrack.io` is blocked by the sandbox egress proxy. That is expected: the
 MCP connector reaches TrendTrack over a different path. Do not work around it by scraping.
 
+## Naming Fixer
+
+On demand: give it a Creative ID, it rebuilds that Video Brief's naming tables.
+
+```
+/naming-fixer HPT148
+```
+
+Reads the Notion row, counts the hook variants, runs Mark's Naming Convention Generator sheet
+through Zapier, and pastes the Batch / Folder / file names back verbatim. It edits **only** the
+two naming tables — never a Notion property, even a blank one. If a property the generator
+needs is empty, it reports which and stops.
+
+The sheet is the source of truth and it has moved: the video file name now carries the Landing
+Page, and the variant token is variation + awareness only (`1A`), not the old `1Ab-Z3`. Video
+and static names also order their last two segments differently. All of it is documented in
+`.claude/skills/naming-fixer/references/generator-sheet.md`.
+
 ### Files
 
 | Path | What |
 |---|---|
+| `.claude/skills/naming-fixer/SKILL.md` | The fixer |
+| `.claude/skills/naming-fixer/references/generator-sheet.md` | Sheet layout, both name formats, the traps |
 | `.claude/skills/competitor-ad-swipe/SKILL.md` | The pipeline |
 | `.claude/skills/competitor-ad-swipe/references/verelief-prime-brief.md` | Voice, avatars, approved claims, compliance gate |
 | `.claude/skills/competitor-ad-swipe/references/notion-map.md` | Notion IDs + property mapping |
