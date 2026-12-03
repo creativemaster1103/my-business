@@ -65,8 +65,8 @@ shares the ID → list them with their Concept Names and ask which one, rather t
 | `D` Concept name | `Concept Name`, **verbatim**, the whole title |
 | `E` Hook Variation | `1`…`N` |
 | `F` Self Variation/Awareness | step 5 |
-| `G` TEEP Stage | letter only (`b - Exploration` → `b`), blank if unset |
-| `H` Valence Zone | blank unless the brief carries one |
+| `G` TEEP Stage | leave blank — the property was removed from the database on 2026-12-03 |
+| `H` Valence Zone | leave blank — no such property |
 | `I` Product | `Product` |
 | `J` Content Type | `Content Type` |
 | `K` Avatar | `Avatar` |
@@ -76,8 +76,10 @@ shares the ID → list them with their Concept Names and ask which one, rather t
 | `O` Editor | `Editor` |
 | `P` Landing Page | `Landing Page` |
 
-`G` and `H` no longer reach the video file name — the sheet's formula dropped them. Fill them
-when the brief has them, but a blank TEEP Stage is not a reason to stop.
+`G` and `H` no longer reach the video file name — the sheet's formula dropped them, and the
+`TEEP Stage` and `Valence Zone` properties have since been removed from the database. Leave
+both columns blank. The database still moves; if a property named in this table is missing from
+the schema the query returns, trust the schema and say so in the report.
 
 **Use the title verbatim in `D`.** Shortening `Stay Away Warning - Iteration (Kenzie Williams)`
 to `Stay Away Warning` is how a page ends up with a file name and a folder name that disagree.
@@ -93,8 +95,15 @@ them in Notion, and stop. Do not fill them yourself and do not substitute a defa
 **N = the number of data rows in the HOOK table**, header excluded. One cut per hook, one file
 name per cut.
 
-- No HOOK table, or it is empty → fall back to the number of file-name rows already on the
-  page. If that is zero too, stop and ask how many variants the brief is for.
+- No HOOK table, or its rows are all empty → fall back to the number of **filled** file-name
+  rows already on the page. If that is zero too, stop and ask how many variants the brief is
+  for.
+
+  **A brief straight from the template is not a naming bug.** Empty naming tables, an empty
+  HOOK table and `- 1` under Creative Brief Instruction mean the brief has not been written
+  yet. The five blank rows under *File naming* are the template's default, not a request for
+  five cuts — do not read a variant count out of them. Say the brief is empty and stop; there
+  is nothing to fix until the hooks exist.
 - The sheet computes **at most 5** names per pass. N > 5 → generate the first five, run the
   sheet again for the rest, and say in the report that it took two passes.
 
