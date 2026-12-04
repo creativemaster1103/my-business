@@ -1,0 +1,66 @@
+# B-roll sources for the /broll-clip-match skill.
+# The skill reads this file at the start of every run. Edit freely.
+
+# The three databases under "🎬 Mark Broll Collection" in Notion.
+# All three share one schema: Visual Description (title), Frame link (url), Product (select).
+libraries:
+  broll_compilation:
+    data_source: "collection://42a8fb5b-44b0-8150-862a-000bc225cc1f"
+    name: "Broll Compilation"
+    note: General library. Largest of the three — runs past 100 rows, so page it out.
+
+  reactions:
+    data_source: "collection://42b8fb5b-44b0-81f4-a0ba-000b9a47a4be"
+    name: "VeRelief & Mini Reactions"
+    note: Faces reacting to first use. Built for proof and reaction beats — prefer it there.
+
+  pemf:
+    data_source: "collection://42a8fb5b-44b0-8169-a9db-000b64a40616"
+    name: "Mini Max PEMF Broll"
+    note: The PEMF loop only. Separate device, separate pool.
+
+# Which libraries a brief may draw from, keyed on the brief's Product property.
+#
+# Hoolest Mini and VeRelief Prime SHARE a pool — Mark's call, 2026-12-03. The two
+# handhelds read closely enough on camera that clips cross over, and the library is
+# overwhelmingly tagged VeRelief Prime, so strict gating would starve every Mini brief.
+#
+# PEMF stays separate in BOTH directions. The loop looks nothing like the handheld;
+# a loop clip in a Mini ad is a wrong-product ad, not a loose match.
+product_pools:
+  "Hoolest Mini":
+    - broll_compilation
+    - reactions
+  "VeRelief Prime":
+    - broll_compilation
+    - reactions
+  "PEMF Mini Max":
+    - pemf
+  "GABA Pouches": []   # no library exists — the skill stops and says so
+
+# The brief's Product values and the libraries' Product values are NOT spelled the same.
+# Brief says "PEMF Mini Max"; the clip rows say "Mini Max PEMF". Transposed, easy to miss.
+# Map brief Product -> the Product tags that count as a product match within its pool.
+product_tag_aliases:
+  "Hoolest Mini":
+    - "Hoolest Mini"
+    - "VeRelief Prime"
+    - "VeRelief Prime + Hoolest Pro"
+  "VeRelief Prime":
+    - "VeRelief Prime"
+    - "VeRelief Prime + Hoolest Pro"
+    - "Hoolest Mini"
+  "PEMF Mini Max":
+    - "Mini Max PEMF"
+    - "Mini Max PEMF + Hoolest Pro"
+
+# How many clip options go into each empty Visual cell, best first.
+options_per_cell: 3
+options_per_cell_min: 2
+
+# Written into a Visual cell when the library has nothing for that beat.
+# NOTE: this fills the cell, so a later run skips it. Clear the cell to force a re-match.
+no_match_marker: "⚠️ NEEDS FOOTAGE"
+
+# Destination.
+video_brief_data_source: "collection://34b8fb5b-44b0-8029-8b87-000b98d7a19f"
