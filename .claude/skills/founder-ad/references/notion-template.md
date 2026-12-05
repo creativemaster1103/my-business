@@ -18,88 +18,82 @@ founder script into production, that happens in the Video Brief database by hand
 
 ## Properties
 
-Set every one of these. Names and option values must match exactly, spelling included.
+Set these four. Names and option values must match exactly, spelling included.
 
 | Property | Type | Value |
 |---|---|---|
 | `Angle name` | title | Short descriptive name for the angle, house style: `Massage Gun Buyers`, `Stress Wearables`, `I'm Fine Gift`. No em-dashes. Name *our* angle, not the inspo brand. |
-| `Product` | select | `Hoolest Mini` / `GABA Pouches` / `PEMF Mini Max` — whatever the user named this run. |
-| `Persona` | select | `Wire Lifter` / `Off Ramper` / `Sleep Struggler` / `HRV Hunter` (spelling as in the DB). |
+| `Product` | select | `Hoolest Mini` / `GABA Pouches` / `PEMF Mini Max`, whichever the user named this run. |
+| `Persona` | select | `High Performer` / `Wire Lifer` / `Off Ramper` / `Sleep Struggler` / `HRV Hunter` (spelling as in the DB). |
 | `Status` | status | `Scripting`. The skill never moves a page past this; Mark does. |
-| `userDefined:URL` | url | The inspo link exactly as the user gave it. The property is named `URL`; the API needs the `userDefined:` prefix. |
+
+**Leave `URL` empty.** It is reserved for Nick's finished video, added later by hand. Never put the
+inspo link, a share link or a product link in it. (When a call needs to name it, it's
+`userDefined:URL`.)
 
 Page icon: **🏆** (the template's).
 
 ## Page body
 
-The template has exactly two sections. Keep both headings verbatim, in this order, and add nothing
-above, between or after them.
+Mirror the template exactly. It is two headings, each followed by one thing:
 
 ```
 ### Ad Inspo
+
+<video source="file-upload://<id>"></video>
+
 ### Full Script:
+
+<the script>
 ```
 
-### `### Ad Inspo`
+Nothing above, between or after them: no callouts, no concept line, no shoot setup, no tables, no
+caption, no deliverables. The page holds the script only; the shoot brief is built later, by hand,
+when the page moves to `Brief In progress`.
 
-1. The inspo, embedded, as a share link that passed the public check (SKILL.md step 2). Both
-   TrendTrack share formats work: `<embed source="https://app.trendtrack.io/share/ads/<slug>"></embed>`
-   or `<embed source="https://app.trendtrack.io/en/share/ad/<token>"></embed>`. Never hotlink
-   `medias.trendtrack.io` and never invent a `<video>` source.
-2. The inspo script as the user pasted it, in a gray callout, so the reviewer can check that no line
-   survived:
+### `### Ad Inspo`: the inspo video, uploaded
 
-```
-<callout icon="📄" color="gray_bg">
-Inspo script (as provided)
+The inspo itself as a playable video block, uploaded into Notion so it doesn't depend on TrendTrack
+keeping the file. **Not** the inspo script; that stays out of Notion.
 
-<line 1>
+1. Get the file URL: `check_share.js` prints a `video src:` line for the share link (SKILL.md step 2).
+2. `notion-create-attachment(source_url = <video src>, filename = "inspo-<angle-slug>.mp4")`. Notion's
+   servers fetch the file, so the sandbox needs no access to the media host. Limit: 50 MiB on paid
+   workspaces.
+3. Place it as `<video source="file-upload://<file_upload_id>"></video>`. Use the `file_upload_id`
+   from step 2, not the `<file>` block the tool suggests. Unplaced uploads expire after an hour, so
+   create the page straight after uploading.
 
-<line 2>
-</callout>
-```
+Fallback, if there is no file URL (image ad, non-TrendTrack link) or the upload fails: put the
+public share link there as `<embed source="<link>"></embed>` and say so in the chat report. Never
+write a `<video>` whose source is a web page.
 
-### `### Full Script:`
+### `### Full Script:`: what Nick says
 
-In this order:
-
-1. **One-line concept** in bold: what the angle is and which job the inspo's structure does for it.
-   Then the persona and product on one line.
-2. **Shoot setup** — one short paragraph: location, framing, props, wardrobe, light. Solo and
-   phone-on-tripod (see founder-and-products.md).
-3. **HOOK** — one table, one row per hook variant (default 3):
+Plain text, in this order:
 
 ```
-<table header-row="true">
-<tr color="green_bg">
-<td>Variation</td>
-<td><b>Visual</b></td>
-<td><b>Nick says</b></td>
-<td><b>On-screen text</b></td>
-</tr>
-<tr>
-<td>H1</td>
-<td>…direction, not description…</td>
-<td>…</td>
-<td>SUPER: …</td>
-</tr>
-</table>
+**Hook (3 options, same body)**
+
+H1: <line>
+
+H2: <line>
+
+H3: <line>
+
+**Body**
+
+<one paragraph per beat>
+
+**CTA**
+
+<the ask>
+
+*End card: <the product's end-card line from founder-and-products.md>*
 ```
 
-4. **BODY** — same columns with `Beat` in the first column (`1. Problem`, `2. Why`, …), header row
-   `orange_bg`. One row per beat. Shared by every hook.
-5. **CTA** — same columns, header row `blue_bg`. Close with the end card row (the product's end-card
-   line from founder-and-products.md).
-6. **Caption** — the post caption, then the product's caption footer, verbatim.
-7. **Deliverables** — one line: number of cuts (one per hook), aspect ratios `9:16 (1080x1920)` and
-   `4:5 (1080x1350)`, target length.
-
-Cell conventions, carried from the house briefs:
-
-- `Visual` is what Nick shoots or the editor cuts, written as a direction.
-- Prefix on-screen text with `SUPER:` (black text on white box) or `CAPTION:` (white on black).
-- Line breaks inside a cell: `<br />`.
-- Approximate timing goes at the end of the `Visual` cell in brackets, e.g. `(0:00–0:03)`.
+Only Nick's spoken words, plus the end-card disclaimer line, which is compliance and is never
+dropped. No visual directions, timings, supers or lower thirds.
 
 The structure analysis, the source-to-script mapping and the claims-gate results do **not** go on the
-page. They go in the chat report. The page is for the person shooting and editing.
+page. They go in the chat report.

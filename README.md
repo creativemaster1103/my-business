@@ -106,27 +106,29 @@ Or just paste a script and link and ask for "a founder version".
 inspo script + link
       ↓  pull live price/offer/claims from hoolest.com
       ↓  take the inspo apart: block map, hook mechanism, angle, objection, proof, pace
-      ↓  pick persona (Wire Lifter / Off Ramper / Sleep Struggler / HRV Hunter)
+      ↓  pick persona (High Performer / Wire Lifer / Off Ramper / Sleep Struggler / HRV Hunter)
       ↓  rewrite: keep the structure, replace every word — 3 hooks + shared body + CTA
       ↓  10-point claims gate against the live product page
 Notion → Founder Ad Brief Database → Founder Video Brief (Status: Scripting)
 ```
 
-The page follows the database template: `### Ad Inspo` (embed + the inspo script) and
-`### Full Script:` (concept, shoot setup, HOOK/BODY/CTA tables, caption + disclaimer, deliverables).
-The breakdown, source-to-script mapping and claims-gate results come back in chat.
+The page mirrors the database template and nothing more: `### Ad Inspo` (the inspo video,
+uploaded into Notion) and `### Full Script:` (Nick's lines: 3 hooks, body, CTA, end-card
+disclaimer). The inspo script and link stay off the page, and the `URL` property is left empty for
+Nick's finished video. The breakdown, source-to-script mapping and claims-gate results come back in
+chat.
 
 **Needs:** Notion and Trend Track MCP connectors, and network access to `hoolest.com` and
 `app.trendtrack.io` (both added to the Default environment's allowed hosts on 2026-12-05). The
-TrendTrack host is only for loading the inspo share link logged out, to prove anyone can view it;
-all TrendTrack data still comes through the MCP connector.
+TrendTrack host is only for loading the inspo share link logged out, to prove anyone can view it and
+to read the video file's address; Notion's servers fetch the video itself.
 
 | Path | What |
 |---|---|
 | `.claude/skills/founder-ad/SKILL.md` | The pipeline |
 | `.claude/skills/founder-ad/references/founder-and-products.md` | Nick's story and voice, personas, product facts, say/don't-say, known PDP contradictions, disclaimers, claims gate |
 | `.claude/skills/founder-ad/references/notion-template.md` | Database IDs, properties, page layout |
-| `.claude/skills/founder-ad/scripts/check_share.js` | Loads a share link in a logged-out browser to prove it's public |
+| `.claude/skills/founder-ad/scripts/check_share.js` | Loads a share link in a logged-out browser to prove it's public and print the video file URL |
 
 It never writes to the Video Brief database, assigns HPT numbers, moves a page past `Scripting`, or
 edits a page it didn't create that run.

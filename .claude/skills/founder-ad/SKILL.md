@@ -9,14 +9,14 @@ The user finds an ad that works on TrendTrack, any brand, any vertical, and hand
 link. You keep what made it work, its **structure**, and write a new script for Nick to shoot solo,
 for one Hoolest product. Then you check it against the live product page and file it.
 
-One run = one inspo = one Notion page with 3 hook variants and a shared body.
+One run = one inspo = one Notion page: the inspo video, then Nick's script (3 hooks, one shared body).
 
 ## References
 
 | File | Read it for |
 |---|---|
-| `references/founder-and-products.md` | Nick's story and voice, the four personas, per-product facts and claims, the four known PDP contradictions, disclaimers, **the claims gate** |
-| `references/notion-template.md` | Database IDs, property values, the exact page layout |
+| `references/founder-and-products.md` | Nick's story and voice, the five personas, per-product facts and claims, the four known PDP contradictions, disclaimers, **the claims gate** |
+| `references/notion-template.md` | Database IDs, property values, the exact page layout (mirrors the DB template) |
 
 Read both at the start of every run. They are short, and the claim rules are not guessable.
 
@@ -25,8 +25,8 @@ Read both at the start of every run. They are short, and the claim rules are not
 | What | Used for | If missing |
 |---|---|---|
 | **Notion** connector | Filing the page | Stop and name it. Don't hand over a page to paste unless the user asks. |
-| **Trend Track MCP** connector | Turning a non-share link into a share link for the embed | Carry on: put the link in the URL property and a plain link under Ad Inspo, and say so. |
-| Network access to `app.trendtrack.io` | Checking the inspo link opens for a logged-out viewer | Tell the user you couldn't verify it's public and ask them to open it in a private window. |
+| **Trend Track MCP** connector | Turning a non-share link into a share link | Ask the user for the share link from TrendTrack's Share button. |
+| Network access to `app.trendtrack.io` | Checking the inspo link opens for a logged-out viewer, and reading the video file URL off it | Tell the user you couldn't verify it's public, ask them to open it in a private window, and embed the link instead of uploading the video. |
 | Network access to `hoolest.com` | Live price, offer, claim check | Stop and say `hoolest.com` must be allowed in the environment's network settings. Don't fall back to the snapshot prices in the reference. |
 
 ## Run it
@@ -52,7 +52,7 @@ Optional overrides the user may give, which win over the defaults here: persona,
 **The script** is what the user pasted, verbatim. Don't tidy it. If they gave only a link, ask for
 the script. Don't fetch a transcript from TrendTrack or anywhere else, and don't fill gaps yourself.
 
-**The embed** needs a TrendTrack share link that **anyone can open without logging in**:
+**The link** must be a TrendTrack share link that **anyone can open without logging in**:
 
 - Already a share link: `https://app.trendtrack.io/share/ads/<slug>` or
   `https://app.trendtrack.io/en/share/ad/<token>` (the app's Share button) → use it as-is. `scan_ad`
@@ -60,10 +60,10 @@ the script. Don't fetch a transcript from TrendTrack or anywhere else, and don't
 - Any other TrendTrack ad URL, Meta Ad Library URL or ad id → `scan_ad(ad_identifier = <link>)` for
   the ad id, then `create_ad_share_link(ad_id)` → `shareUrl`. Use `scan_ad` for the id only, never
   as a source for the script.
-- Not an ad link at all (TikTok, YouTube, Instagram) → embed the URL directly; if Notion won't embed
-  it, a plain link line.
+- Not an ad link at all (TikTok, YouTube, Instagram) → no upload; it gets embedded under Ad Inspo.
 
-**Check it's public, every run.** Load it in a fresh headless browser with no cookies:
+**Check it's public and get the video, every run.** Load it in a fresh headless browser with no
+cookies:
 
 ```bash
 node .claude/skills/founder-ad/scripts/check_share.js "<link>" <scratchpad>/share.png
@@ -72,14 +72,16 @@ node .claude/skills/founder-ad/scripts/check_share.js "<link>" <scratchpad>/shar
 Public means: `status: 200`, the final URL is still the share URL (no redirect to a login page),
 `login form: 0`, and the body text shows the ad (advertiser name, ad copy, `has <video>: 1` for a
 video ad). Look at the screenshot to rule out a login wall over the ad. A sign-up prompt in a corner,
-and locked tabs (Product & shop, Transcript), are normal for public links. The video itself won't
-play in the sandbox because TrendTrack's media hosts are blocked; that's the sandbox, not the link.
+and locked tabs (Product & shop, Transcript), are normal for public links.
+
+The `video src:` line is the inspo's video file. Keep it for step 8, where it is uploaded into the
+page.
 
 If it isn't public, get the ad id and make one with `create_ad_share_link(ad_id)`, then check that
 link too. If you can't get a public link, tell the user before filing.
 
-The page's `URL` property gets the link as the user gave it once it passes the check, or the
-public share link you made if theirs didn't.
+The inspo link and the inspo script are inputs only: neither goes on the Notion page, and the `URL`
+property stays empty (it is reserved for Nick's finished video).
 
 ### 3. Pull the live product page
 
@@ -117,7 +119,7 @@ it well enough to remake it. Reread it before writing.
 
 ### 5. Pick the persona
 
-One of the four in `founder-and-products.md`. Choose the one the *mechanism* fits: what the hook
+One of the five in `founder-and-products.md`. Choose the one the *mechanism* fits: what the hook
 exploits and what the viewer has to already feel for it to land. Don't go by the inspo's surface. A
 skincare ad about "the routine you do at night" might be a Sleep Struggler ad; a finance ad about
 "what the rich do differently" might be an HRV Hunter ad. If nothing fits, say so instead of forcing
@@ -140,7 +142,8 @@ himself. Use what he can honestly say. Don't give him an experience the site doe
 H1 is the inspo's own mechanism, rebuilt; H2 and H3 try others that fit the same body. All three must
 hand off cleanly into the shared body.
 
-**Visuals** must be solo-shootable: phone on a tripod, one location, things Nick can grab alone.
+**Solo-shootable.** Nick films alone, phone on a tripod, one location. No line should need a second
+person, a crowd or a location he can't get to by himself.
 
 **Two failure modes:**
 
@@ -161,10 +164,15 @@ Every use of the word "panic" gets flagged in the report, even when it passes.
 
 ### 8. File it in Notion
 
-Check for a duplicate first. Query the data source for a row whose `URL` matches this inspo link. If
-one exists, ask whether to file a new version beside it. Never edit or delete an existing row.
+Check for a duplicate first. Query the data source for a row with the same `Angle name`. If one
+exists, give this one a different name, or ask whether it's a new version. Never edit or delete an
+existing row.
 
-Then create the page, per `notion-template.md`:
+**Upload the inspo video** (`notion-template.md`, Ad Inspo):
+`notion-create-attachment(source_url = <video src from step 2>, filename = "inspo-<angle-slug>.mp4")`.
+No video src, or the upload fails → embed the share link instead and say so in the report.
+
+Then create the page straight away (unplaced uploads expire after an hour):
 
 ```
 notion-create-pages(
@@ -174,28 +182,27 @@ notion-create-pages(
     properties: {
       "Angle name": "<angle name>",
       "Product":    "<Hoolest Mini | GABA Pouches | PEMF Mini Max>",
-      "Persona":    "<Wire Lifter | Off Ramper | Sleep Struggler | HRV Hunter>",
-      "Status":     "Scripting",
-      "userDefined:URL": "<inspo link as given>"
+      "Persona":    "<High Performer | Wire Lifer | Off Ramper | Sleep Struggler | HRV Hunter>",
+      "Status":     "Scripting"
     },
-    content: "### Ad Inspo\n…\n\n### Full Script:\n…"
+    content: "### Ad Inspo\n\n<video source=\"file-upload://<id>\"></video>\n\n### Full Script:\n\n…"
   }]
 )
 ```
 
-Don't pass `template_id` together with `content`. The template only provides the two headings, which
-you write yourself.
+No `URL` property: it stays empty for Nick's finished video. Don't pass `template_id` together with
+`content`; the template only provides the two headings, which you write yourself.
 
-Fetch the page back once. Check that the two headings are there verbatim, the tables rendered with
-their coloured header rows, and the embed resolved. If something broke, fix that page, the one you
-just created, and nothing else.
+Fetch the page back once. Check: the two headings are there verbatim and nothing else is around them;
+Ad Inspo holds a `<video>` block (its source now reads `notion-file-block://…`); `URL` is empty. If
+something broke, fix that page, the one you just created, and nothing else.
 
 ### 9. Report in chat
 
 Keep it scannable:
 
-1. **Link** to the Notion page, with product and persona, and whether the inspo link passed the
-   public check.
+1. **Link** to the Notion page, with product and persona, whether the inspo link passed the public
+   check, and whether the inspo video uploaded (or fell back to an embed).
 2. **Why the inspo worked**, in one sentence.
 3. **Structure map.** Inspo beat → our beat, one line each.
 4. **Why this persona**, in one line.
@@ -211,4 +218,5 @@ Keep it scannable:
 - Edit or delete any existing Notion page except the one created this run.
 - Reuse the inspo's words, claims, proof or offer.
 - Find or choose the inspo. The user always supplies the script and link.
+- Put the inspo script or inspo link on the page, or fill the `URL` property.
 - Guess the product, a price, or a missing line of the inspo script.

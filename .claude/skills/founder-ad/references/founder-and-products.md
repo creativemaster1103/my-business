@@ -44,20 +44,21 @@ Built from his PDP story and the house founder drafts (Script Rough Drafts, Dec 
 - He invites; he doesn't beg. "If that's you, try it" over "Don't miss out".
 - Price is a fact, not an apology.
 
-## Personas — the four options in the Founder Video Brief database
+## Personas — the five options in the Founder Video Brief database
 
 Pick the one the inspo's *mechanism* fits, not the one its surface resembles. If none fits, say so in
 the chat report rather than forcing one.
 
 | DB value (exact) | Who | What lands |
 |---|---|---|
-| `Wire Lifter` | Always on, can't downshift, tired but wired. The PDP's "High Performers who can't downshift" / "Wired-and-tired who can't unwind". | Speed and portability. Calm in seconds, mid-day, on your keys. |
+| `High Performer` | Driven, carries a lot, can't downshift when the day ends. The PDP's "High Performers who can't downshift". The work-to-home handoff, the leader who brings work home. | Getting the switch-off back: calm in seconds between work and the rest of life, on your keys. |
+| `Wire Lifer` | Tired but wired, always on, can't unwind. The PDP's "Wired-and-tired who can't unwind". | Speed and portability. Calm in seconds, mid-day, wherever. |
 | `Off Ramper` | Wants off the crutch: the evening drink, the edible, the nicotine. | Drug-free, nothing habit-forming, you're in control. **Never** suggest stopping or replacing a prescription. |
 | `Sleep Struggler` | Racing mind when the lights go off. | Wind-down ritual by the bed, no morning fog. |
 | `HRV Hunter` | Quantified self, wearables, optimiser. | Mechanism, the vagus nerve by name, stackable with the rest of the routine. |
 
-`Wire Lifter` is spelled that way in the database (the Video Brief DB says `Wired Lifer`). Use the
-database's spelling or the write fails; flag it to Mark rather than changing the schema.
+Spell them exactly as above (`Wire Lifer`, not `Wire Lifter`); the database rejects anything else.
+The option list changes: if a value is rejected, re-fetch the data source and use what it lists.
 
 ## Products
 
@@ -132,7 +133,7 @@ stent; or have metal implants in the head or neck. Don't use while driving.`
 Source: `https://hoolest.com/products/gaba-calm-pouches`.
 
 A supplement, so the rules are different from the devices: **every benefit line carries the FDA
-asterisk**, and the caption must carry the DSHEA disclaimer.
+asterisk**, and the end card and the caption both carry the DSHEA disclaimer.
 
 **Facts you can use**
 
@@ -179,7 +180,7 @@ product has.
 - 1:1 onboarding with Dr. Hool: setup and education only — **not a medical consultation**. Say so if
   the script mentions it.
 - 60-day money-back guarantee — a $10 processing fee and $30 restocking fee apply and return
-  shipping is at the buyer's cost. If the script says "60-day guarantee", the caption carries the fees.
+  shipping is at the buyer's cost. If the script says "60-day guarantee", the end card adds "fees apply".
 - Price snapshot 2026-12-05: $6,000 per coil configuration; Holiday "Ultimate Offer" $4,699 (save
   52%), but the page also said that offer "isn't available to buy right now". Re-pull and confirm
   what's buyable before any price line.
@@ -225,6 +226,11 @@ Run the finished script through every check. Any failure blocks filing until it'
 8. **Wrong product's feature?** (Mini given modes or a breathing guide; pouches made instant; PEMF
    given clinical outcomes) → Fix.
 9. **Price or offer in the script?** → Must match today's live JSON. Note the date in the report.
-10. **End card and caption footer present, for the right product?** → Add.
+10. **End-card line present, for the right product?** The script ends with it. Mini: the end card
+    above. GABA: `*These statements have not been evaluated by the Food and Drug Administration. This
+    product is not intended to diagnose, treat, cure, or prevent any disease.` PEMF Mini Max: `A
+    wellness device, not a medical device cleared by the FDA. Individual results vary.` → Add. The
+    caption isn't written at this stage; give the product's caption footer in the chat report for
+    whoever writes it.
 
 Record each check's result in the chat report (pass / fixed: what changed).
