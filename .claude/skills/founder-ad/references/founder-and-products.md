@@ -79,6 +79,7 @@ Source: `https://hoolest.com/products/hoolest-mini-1` (JSON at `…/hoolest-mini
 - Gel tips on subscription, "as low as $0.27/day".
 - Price snapshot 2026-12-05 (re-pull before use): Starter Pack $99 (compare $149); 3 for $267
   ($89/Mini); $79/Mini at 5+. Holiday Sale banner "up to 47% off".
+- **Offers rotate: the user names the offer every run.** Don't pick one from this list or the page.
 
 **Say** — feeling states, mechanism, product facts:
 calm in seconds · feel calmer · take the edge off · settle a racing mind · shoulders drop · out of
@@ -225,8 +226,10 @@ Run the finished script through every check. Any failure blocks filing until it'
 7. **Superlative, scarcity or urgency?** ("only", "best", "selling out", countdowns) → Cut.
 8. **Wrong product's feature?** (Mini given modes or a breathing guide; pouches made instant; PEMF
    given clinical outcomes) → Fix.
-9. **Price or offer in the script?** → Must match today's live JSON. Note the date in the report.
-10. **End-card line present, for the right product?** The script ends with it. Mini: the end card
+9. **Price or offer in the script?** → Must be the offer the user named this run, with any price
+   matching today's live JSON. If the live page doesn't show that offer (it may run on a landing
+   page), keep it and flag it. No CTA in the script → cut it. Note the date in the report.
+10. **Disclaimer line (the end card) present, for the right product?** The script ends with it. Mini: the end card
     above. GABA: `*These statements have not been evaluated by the Food and Drug Administration. This
     product is not intended to diagnose, treat, cure, or prevent any disease.` PEMF Mini Max: `A
     wellness device, not a medical device cleared by the FDA. Individual results vary.` → Add. The

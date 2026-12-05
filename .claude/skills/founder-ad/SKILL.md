@@ -9,7 +9,7 @@ The user finds an ad that works on TrendTrack, any brand, any vertical, and hand
 link. You keep what made it work, its **structure**, and write a new script for Nick to shoot solo,
 for one Hoolest product. Then you check it against the live product page and file it.
 
-One run = one inspo = one Notion page: the inspo video, then Nick's script (3 hooks, one shared body).
+One run = one inspo = one Notion page: the inspo video, then Nick's script (5 hooks, one shared body, no CTA).
 
 ## References
 
@@ -31,10 +31,10 @@ Read both at the start of every run. They are short, and the claim rules are not
 
 ## Run it
 
-### 1. Get the three inputs
+### 1. Get the inputs
 
-You need **the inspo script**, **the inspo link** and **the product**. Ask for whatever is missing,
-all in one message.
+You need **the inspo script**, **the inspo link**, **the product** and, for Hoolest Mini, **the
+offer**. Ask for whatever is missing, all in one message.
 
 **The user supplies the inspo, always.** Never go looking for one: don't browse TrendTrack, pull
 from a favorites folder, or pick an ad for them, even to "test".
@@ -44,8 +44,13 @@ Max come up, and the user wants to choose every time. If the request names it, t
 Otherwise ask, even when the inspo obviously suits one product; you can say which one you'd pick and
 why.
 
+**Hoolest Mini: always ask which offer this ad runs with.** Mini offers rotate (guarantee, bundles,
+sale pricing), so never pick one from the product page or the reference file. If the request names
+the offer, that's the answer. For GABA Pouches and PEMF Mini Max, use an offer only if the user names
+one.
+
 Optional overrides the user may give, which win over the defaults here: persona, number of hooks
-(default 3), target length, offer to mention.
+(default 5), target length.
 
 ### 2. Resolve the inspo
 
@@ -105,7 +110,8 @@ script; don't edit the reference file unless the user asks.
 
 This is what makes the rewrite good. It goes in the chat report, not on the page.
 
-- **Block map.** Hook / each body beat / CTA, with rough timings and word counts.
+- **Block map.** Hook / each body beat / CTA, with rough timings and word counts. Our script
+  rebuilds the hook and body only; the inspo's CTA is noted, not remade.
 - **Hook mechanism.** What job the first three seconds do: call-out, confession, contrarian claim,
   pattern interrupt, demo-first, question, "I'm the founder and…", reply-to-comment, and so on.
 - **Angle.** Problem-solution, comparison, identity, transformation, social proof, curiosity,
@@ -127,20 +133,26 @@ it.
 
 ### 6. Write Nick's version — structure only, fresh writing
 
-**Keep:** the block order and beat count, the hook mechanism, the angle, the objection and where it
-gets handled, the shape of the proof, the pacing, and the length (within about 20%).
+**Keep:** the block order and beat count of the hook and body, the hook mechanism, the angle, the
+objection and where it gets handled, the shape of the proof, the pacing, and the length of the
+inspo's hook plus body (within about 20%).
 
 **Replace everything else:** every word, every claim, every proof point, the persona, the setting,
 the offer.
+
+**No CTA.** The script ends where the body ends. Don't write a call to action or tell Nick what to
+ask for; that's decided later. **The offer** the user named is the only one the script may mention:
+use it where the body naturally touches the offer (a risk-reversal or price beat the inspo's
+structure calls for), otherwise leave it out. Never mention a different offer.
 
 **Make it a founder ad.** Whatever credibility carried the original (a creator's experience, a
 doctor's authority, a customer's before-and-after), Nick's own story does the job here: the panic
 that cost him his golf scholarships, eight years of biomedical engineering, building the thing
 himself. Use what he can honestly say. Don't give him an experience the site doesn't.
 
-**Hooks.** Default three, written as **three different mechanisms**, not three wordings of one line.
-H1 is the inspo's own mechanism, rebuilt; H2 and H3 try others that fit the same body. All three must
-hand off cleanly into the shared body.
+**Hooks.** Default five, one shared body. Five **different mechanisms**, not five wordings of one
+line. H1 is the inspo's own mechanism, rebuilt; H2 to H5 each try another that fits the same body.
+Every hook must hand off cleanly into the first line of the body.
 
 **Solo-shootable.** Nick films alone, phone on a tripod, one location. No line should need a second
 person, a crowd or a location he can't get to by himself.
@@ -149,7 +161,7 @@ person, a crowd or a location he can't get to by himself.
 
 1. *Find-and-replace.* The inspo's sentences with the product name swapped in. If a reviewer could
    lay the two scripts side by side and match lines, start over.
-2. *Generic.* So much stripped out that only "hook, problem, product, CTA" is left. If you can't point
+2. *Generic.* So much stripped out that only "hook, problem, product" is left. If you can't point
    to the beat where our script does the same job the inspo's hook did, the remake failed.
 
 **Self-check before the gate:** no run of four or more words shared with the inspo, except product-neutral
@@ -201,7 +213,7 @@ something broke, fix that page, the one you just created, and nothing else.
 
 Keep it scannable:
 
-1. **Link** to the Notion page, with product and persona, whether the inspo link passed the public
+1. **Link** to the Notion page, with product, offer and persona, whether the inspo link passed the public
    check, and whether the inspo video uploaded (or fell back to an embed).
 2. **Why the inspo worked**, in one sentence.
 3. **Structure map.** Inspo beat → our beat, one line each.
@@ -219,4 +231,5 @@ Keep it scannable:
 - Reuse the inspo's words, claims, proof or offer.
 - Find or choose the inspo. The user always supplies the script and link.
 - Put the inspo script or inspo link on the page, or fill the `URL` property.
-- Guess the product, a price, or a missing line of the inspo script.
+- Write a CTA.
+- Guess the product, the Mini offer, a price, or a missing line of the inspo script.

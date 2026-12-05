@@ -93,8 +93,9 @@ stretch. Until that is confirmed, the conservative set stands.
 Turns an inspiration ad into a script for Nick to shoot solo, for one Hoolest product, and files it
 in Notion.
 
-**You give it:** the inspo script (pasted), the inspo link (TrendTrack), and the product — Hoolest
-Mini, GABA Pouches or PEMF Mini Max. It always asks for the product rather than guessing.
+**You give it:** the inspo script (pasted), the inspo link (TrendTrack), the product (Hoolest
+Mini, GABA Pouches or PEMF Mini Max) and, for Hoolest Mini, the offer. It always asks for the product,
+and for the Mini offer, rather than guessing.
 
 ```
 /founder-ad
@@ -107,14 +108,14 @@ inspo script + link
       ↓  pull live price/offer/claims from hoolest.com
       ↓  take the inspo apart: block map, hook mechanism, angle, objection, proof, pace
       ↓  pick persona (High Performer / Wire Lifer / Off Ramper / Sleep Struggler / HRV Hunter)
-      ↓  rewrite: keep the structure, replace every word — 3 hooks + shared body + CTA
+      ↓  rewrite: keep the structure, replace every word: 5 hooks + 1 shared body, no CTA
       ↓  10-point claims gate against the live product page
 Notion → Founder Ad Brief Database → Founder Video Brief (Status: Scripting)
 ```
 
 The page mirrors the database template and nothing more: `### Ad Inspo` (the inspo video,
-uploaded into Notion) and `### Full Script:` (Nick's lines: 3 hooks, body, CTA, end-card
-disclaimer). The inspo script and link stay off the page, and the `URL` property is left empty for
+uploaded into Notion) and `### Full Script:` (Nick's lines: 5 hooks, one body, the on-screen
+disclaimer; no CTA). The inspo script and link stay off the page, and the `URL` property is left empty for
 Nick's finished video. The breakdown, source-to-script mapping and claims-gate results come back in
 chat.
 

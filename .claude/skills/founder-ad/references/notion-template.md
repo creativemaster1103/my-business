@@ -73,7 +73,7 @@ write a `<video>` whose source is a web page.
 Plain text, in this order:
 
 ```
-**Hook (3 options, same body)**
+**Hook (5 options, same body)**
 
 H1: <line>
 
@@ -81,19 +81,19 @@ H2: <line>
 
 H3: <line>
 
+H4: <line>
+
+H5: <line>
+
 **Body**
 
 <one paragraph per beat>
 
-**CTA**
-
-<the ask>
-
-*End card: <the product's end-card line from founder-and-products.md>*
+*Disclaimer (on screen): <the product's end-card line from founder-and-products.md>*
 ```
 
-Only Nick's spoken words, plus the end-card disclaimer line, which is compliance and is never
-dropped. No visual directions, timings, supers or lower thirds.
+Only Nick's spoken words, plus the disclaimer line, which is compliance and is never dropped. No
+CTA, no visual directions, timings, supers or lower thirds.
 
 The structure analysis, the source-to-script mapping and the claims-gate results do **not** go on the
 page. They go in the chat report.
