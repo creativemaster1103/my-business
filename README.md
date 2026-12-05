@@ -87,3 +87,43 @@ stretch. Until that is confirmed, the conservative set stands.
 - Never reuses a competitor's words, claims, or proof; only their structure and angle.
 - Never files a script that fails the compliance gate.
 - Never exceeds `max_new_briefs_per_run`.
+
+## Founder Ad (on demand)
+
+Turns an inspiration ad into a script for Nick to shoot solo, for one Hoolest product, and files it
+in Notion.
+
+**You give it:** the inspo script (pasted), the inspo link (TrendTrack), and the product — Hoolest
+Mini, GABA Pouches or PEMF Mini Max. It always asks for the product rather than guessing.
+
+```
+/founder-ad
+```
+
+Or just paste a script and link and ask for "a founder version".
+
+```
+inspo script + link
+      ↓  pull live price/offer/claims from hoolest.com
+      ↓  take the inspo apart: block map, hook mechanism, angle, objection, proof, pace
+      ↓  pick persona (Wire Lifter / Off Ramper / Sleep Struggler / HRV Hunter)
+      ↓  rewrite: keep the structure, replace every word — 3 hooks + shared body + CTA
+      ↓  10-point claims gate against the live product page
+Notion → Founder Ad Brief Database → Founder Video Brief (Status: Scripting)
+```
+
+The page follows the database template: `### Ad Inspo` (embed + the inspo script) and
+`### Full Script:` (concept, shoot setup, HOOK/BODY/CTA tables, caption + disclaimer, deliverables).
+The breakdown, source-to-script mapping and claims-gate results come back in chat.
+
+**Needs:** Notion and Trend Track MCP connectors, and network access to `hoolest.com` (added to the
+Default environment's allowed hosts on 2026-12-05).
+
+| Path | What |
+|---|---|
+| `.claude/skills/founder-ad/SKILL.md` | The pipeline |
+| `.claude/skills/founder-ad/references/founder-and-products.md` | Nick's story and voice, personas, product facts, say/don't-say, known PDP contradictions, disclaimers, claims gate |
+| `.claude/skills/founder-ad/references/notion-template.md` | Database IDs, properties, page layout |
+
+It never writes to the Video Brief database, assigns HPT numbers, moves a page past `Scripting`, or
+edits a page it didn't create that run.
