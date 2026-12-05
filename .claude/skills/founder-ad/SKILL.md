@@ -25,7 +25,7 @@ Read both at the start of every run. They are short, and the claim rules are not
 | What | Used for | If missing |
 |---|---|---|
 | **Notion** connector | Filing the page | Stop and name it. Don't hand over a page to paste unless the user asks. |
-| **Trend Track MCP** connector | Share link for the embed; transcript fallback | Carry on: put the link in the URL property and a plain link under Ad Inspo, and say so. |
+| **Trend Track MCP** connector | Turning a non-share link into a share link for the embed | Carry on: put the link in the URL property and a plain link under Ad Inspo, and say so. |
 | Network access to `hoolest.com` | Live price, offer, claim check | Stop and say `hoolest.com` must be allowed in the environment's network settings. Don't fall back to the snapshot prices in the reference. |
 
 ## Run it
@@ -34,6 +34,9 @@ Read both at the start of every run. They are short, and the claim rules are not
 
 You need **the inspo script**, **the inspo link** and **the product**. Ask for whatever is missing,
 all in one message.
+
+**The user supplies the inspo, always.** Never go looking for one: don't browse TrendTrack, pull
+from a favorites folder, or pick an ad for them, even to "test".
 
 **Always get the product from the user.** Hoolest Mini is most runs, but GABA Pouches and PEMF Mini
 Max come up, and the user wants to choose every time. If the request names it, that's the answer.
@@ -45,15 +48,15 @@ Optional overrides the user may give, which win over the defaults here: persona,
 
 ### 2. Resolve the inspo
 
-**The script** is what the user pasted, verbatim. Don't tidy it. If they gave only a link, run
-`scan_ad(ad_identifier = <link>)` and use the transcript or opening hook it returns, saying which you
-used. If what comes back is partial, tell the user and ask for the rest. Don't fill gaps yourself.
+**The script** is what the user pasted, verbatim. Don't tidy it. If they gave only a link, ask for
+the script. Don't fetch a transcript from TrendTrack or anywhere else, and don't fill gaps yourself.
 
 **The embed** needs a TrendTrack share link:
 
 - Already `https://app.trendtrack.io/share/ads/<slug>` → use it as-is.
 - Any other TrendTrack ad URL, Meta Ad Library URL or ad id → `scan_ad(ad_identifier = <link>)` for
-  the ad id, then `create_ad_share_link(ad_id)` → `shareUrl`.
+  the ad id, then `create_ad_share_link(ad_id)` → `shareUrl`. Use `scan_ad` for the id only, never
+  as a source for the script.
 - Not an ad link at all (TikTok, YouTube, Instagram) → embed the URL directly; if Notion won't embed
   it, a plain link line.
 
@@ -187,4 +190,5 @@ Keep it scannable:
 - Move a page past `Scripting`.
 - Edit or delete any existing Notion page except the one created this run.
 - Reuse the inspo's words, claims, proof or offer.
+- Find or choose the inspo. The user always supplies the script and link.
 - Guess the product, a price, or a missing line of the inspo script.
