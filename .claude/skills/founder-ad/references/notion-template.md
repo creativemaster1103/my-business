@@ -75,15 +75,15 @@ Plain text, in this order:
 ```
 **Hook (5 options, same body)**
 
-H1: <line>
+H1 · <awareness level>: <line>
 
-H2: <line>
+H2 · <awareness level>: <line>
 
-H3: <line>
+H3 · <awareness level>: <line>
 
-H4: <line>
+H4 · <awareness level>: <line>
 
-H5: <line>
+H5 · <awareness level>: <line>
 
 **Body**
 
@@ -91,6 +91,9 @@ H5: <line>
 
 *Disclaimer (on screen): <the product's end-card line from founder-and-products.md>*
 ```
+
+Each hook is tagged with its awareness level (`Unaware`, `Problem-aware`, `Solution-aware`,
+`Product-aware` or `Most aware`), so the reviewer can see the split at a glance.
 
 Only Nick's spoken words, plus the disclaimer line, which is compliance and is never dropped. No
 CTA, no visual directions, timings, supers or lower thirds.

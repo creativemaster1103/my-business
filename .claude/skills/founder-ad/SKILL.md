@@ -16,9 +16,10 @@ One run = one inspo = one Notion page: the inspo video, then Nick's script (5 ho
 | File | Read it for |
 |---|---|
 | `references/founder-and-products.md` | Nick's story and voice, the five personas, per-product facts and claims, the four known PDP contradictions, disclaimers, **the claims gate** |
+| `references/awareness-levels.md` | The five awareness levels, what a hook does at each, how to split hooks across two levels |
 | `references/notion-template.md` | Database IDs, property values, the exact page layout (mirrors the DB template) |
 
-Read both at the start of every run. They are short, and the claim rules are not guessable.
+Read all three at the start of every run. They are short, and the claim rules are not guessable.
 
 ## Required access
 
@@ -33,8 +34,8 @@ Read both at the start of every run. They are short, and the claim rules are not
 
 ### 1. Get the inputs
 
-You need **the inspo script**, **the inspo link**, **the product** and, for Hoolest Mini, **the
-offer**. Ask for whatever is missing, all in one message.
+You need **the inspo script**, **the inspo link**, **the product**, **the awareness level for the
+hooks** and, for Hoolest Mini, **the offer**. Ask for whatever is missing, all in one message.
 
 **The user supplies the inspo, always.** Never go looking for one: don't browse TrendTrack, pull
 from a favorites folder, or pick an ad for them, even to "test".
@@ -48,6 +49,11 @@ why.
 sale pricing), so never pick one from the product page or the reference file. If the request names
 the offer, that's the answer. For GABA Pouches and PEMF Mini Max, use an offer only if the user names
 one.
+
+**Always ask which awareness level the hooks use: 1 or 2 levels.** The options are Unaware,
+Problem-aware, Solution-aware, Product-aware and Most aware (`awareness-levels.md`). Every hook of
+the concept sits at the level or levels chosen. You can say which level the inspo is written for and
+recommend one, but the user decides. If they give more than two, ask them to narrow it to two.
 
 Optional overrides the user may give, which win over the defaults here: persona, number of hooks
 (default 5), target length.
@@ -112,6 +118,7 @@ This is what makes the rewrite good. It goes in the chat report, not on the page
 
 - **Block map.** Hook / each body beat / CTA, with rough timings and word counts. Our script
   rebuilds the hook and body only; the inspo's CTA is noted, not remade.
+- **Awareness level** the inspo is written for, and whether it matches the level the user chose.
 - **Hook mechanism.** What job the first three seconds do: call-out, confession, contrarian claim,
   pattern interrupt, demo-first, question, "I'm the founder and…", reply-to-comment, and so on.
 - **Angle.** Problem-solution, comparison, identity, transformation, social proof, curiosity,
@@ -150,9 +157,11 @@ doctor's authority, a customer's before-and-after), Nick's own story does the jo
 that cost him his golf scholarships, eight years of biomedical engineering, building the thing
 himself. Use what he can honestly say. Don't give him an experience the site doesn't.
 
-**Hooks.** Default five, one shared body. Five **different mechanisms**, not five wordings of one
-line. H1 is the inspo's own mechanism, rebuilt; H2 to H5 each try another that fits the same body.
-Every hook must hand off cleanly into the first line of the body.
+**Hooks.** Default five, one shared body. Every hook sits at the awareness level the user chose
+(one level, or two split 3/2; `awareness-levels.md`). Within that, five **different mechanisms**, not
+five wordings of one line. H1 is the inspo's own mechanism, rebuilt at the chosen level; H2 to H5
+each try another. Every hook must hand off cleanly into the first line of the body, which is written
+for the less aware of the chosen levels.
 
 **Solo-shootable.** Nick films alone, phone on a tripod, one location. No line should need a second
 person, a crowd or a location he can't get to by himself.
@@ -164,7 +173,8 @@ person, a crowd or a location he can't get to by himself.
 2. *Generic.* So much stripped out that only "hook, problem, product" is left. If you can't point
    to the beat where our script does the same job the inspo's hook did, the remake failed.
 
-**Self-check before the gate:** no run of four or more words shared with the inspo, except product-neutral
+**Self-check before the gate:** each hook passes the per-hook awareness check in
+`awareness-levels.md`, and no run of four or more words shared with the inspo, except product-neutral
 glue ("if you're one of", "link below"). Read the inspo, then ours, aloud.
 
 ### 7. Claims gate
@@ -213,10 +223,11 @@ something broke, fix that page, the one you just created, and nothing else.
 
 Keep it scannable:
 
-1. **Link** to the Notion page, with product, offer and persona, whether the inspo link passed the public
+1. **Link** to the Notion page, with product, offer, awareness level(s) and persona, whether the inspo link passed the public
    check, and whether the inspo video uploaded (or fell back to an embed).
 2. **Why the inspo worked**, in one sentence.
-3. **Structure map.** Inspo beat → our beat, one line each.
+3. **Structure map.** Inspo beat → our beat, one line each. Note the inspo's awareness level
+   against the one chosen, and what changed if they differ.
 4. **Why this persona**, in one line.
 5. **Claims gate.** Ten lines, pass or fixed (what changed).
 6. **Flags.** Every "panic"; any held-back claim you were tempted by; site drift; the date of any price
@@ -232,4 +243,5 @@ Keep it scannable:
 - Find or choose the inspo. The user always supplies the script and link.
 - Put the inspo script or inspo link on the page, or fill the `URL` property.
 - Write a CTA.
+- Pick the awareness level, or put hooks at more than two levels in one concept.
 - Guess the product, the Mini offer, a price, or a missing line of the inspo script.

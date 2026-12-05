@@ -94,8 +94,9 @@ Turns an inspiration ad into a script for Nick to shoot solo, for one Hoolest pr
 in Notion.
 
 **You give it:** the inspo script (pasted), the inspo link (TrendTrack), the product (Hoolest
-Mini, GABA Pouches or PEMF Mini Max) and, for Hoolest Mini, the offer. It always asks for the product,
-and for the Mini offer, rather than guessing.
+Mini, GABA Pouches or PEMF Mini Max), the awareness level for the hooks (1 or 2 of Schwartz's five)
+and, for Hoolest Mini, the offer. It always asks for the product, the awareness level and the Mini
+offer rather than guessing.
 
 ```
 /founder-ad
@@ -108,7 +109,7 @@ inspo script + link
       ↓  pull live price/offer/claims from hoolest.com
       ↓  take the inspo apart: block map, hook mechanism, angle, objection, proof, pace
       ↓  pick persona (High Performer / Wire Lifer / Off Ramper / Sleep Struggler / HRV Hunter)
-      ↓  rewrite: keep the structure, replace every word: 5 hooks + 1 shared body, no CTA
+      ↓  rewrite: keep the structure, replace every word: 5 hooks at the chosen awareness level(s) + 1 shared body, no CTA
       ↓  10-point claims gate against the live product page
 Notion → Founder Ad Brief Database → Founder Video Brief (Status: Scripting)
 ```
@@ -128,6 +129,7 @@ to read the video file's address; Notion's servers fetch the video itself.
 |---|---|
 | `.claude/skills/founder-ad/SKILL.md` | The pipeline |
 | `.claude/skills/founder-ad/references/founder-and-products.md` | Nick's story and voice, personas, product facts, say/don't-say, known PDP contradictions, disclaimers, claims gate |
+| `.claude/skills/founder-ad/references/awareness-levels.md` | The five awareness levels and how hooks are written at each |
 | `.claude/skills/founder-ad/references/notion-template.md` | Database IDs, properties, page layout |
 | `.claude/skills/founder-ad/scripts/check_share.js` | Loads a share link in a logged-out browser to prove it's public and print the video file URL |
 
