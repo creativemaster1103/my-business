@@ -42,9 +42,9 @@ above, between or after them.
 
 ### `### Ad Inspo`
 
-1. The inspo, embedded. TrendTrack share links (`https://app.trendtrack.io/share/ads/<slug>`) go in an
-   embed block: `<embed source="https://app.trendtrack.io/share/ads/<slug>"></embed>`. If the user
-   gave an app link instead, make a share link first (SKILL.md step 2). Never hotlink
+1. The inspo, embedded, as a share link that passed the public check (SKILL.md step 2). Both
+   TrendTrack share formats work: `<embed source="https://app.trendtrack.io/share/ads/<slug>"></embed>`
+   or `<embed source="https://app.trendtrack.io/en/share/ad/<token>"></embed>`. Never hotlink
    `medias.trendtrack.io` and never invent a `<video>` source.
 2. The inspo script as the user pasted it, in a gray callout, so the reviewer can check that no line
    survived:

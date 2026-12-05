@@ -26,6 +26,7 @@ Read both at the start of every run. They are short, and the claim rules are not
 |---|---|---|
 | **Notion** connector | Filing the page | Stop and name it. Don't hand over a page to paste unless the user asks. |
 | **Trend Track MCP** connector | Turning a non-share link into a share link for the embed | Carry on: put the link in the URL property and a plain link under Ad Inspo, and say so. |
+| Network access to `app.trendtrack.io` | Checking the inspo link opens for a logged-out viewer | Tell the user you couldn't verify it's public and ask them to open it in a private window. |
 | Network access to `hoolest.com` | Live price, offer, claim check | Stop and say `hoolest.com` must be allowed in the environment's network settings. Don't fall back to the snapshot prices in the reference. |
 
 ## Run it
@@ -51,16 +52,34 @@ Optional overrides the user may give, which win over the defaults here: persona,
 **The script** is what the user pasted, verbatim. Don't tidy it. If they gave only a link, ask for
 the script. Don't fetch a transcript from TrendTrack or anywhere else, and don't fill gaps yourself.
 
-**The embed** needs a TrendTrack share link:
+**The embed** needs a TrendTrack share link that **anyone can open without logging in**:
 
-- Already `https://app.trendtrack.io/share/ads/<slug>` → use it as-is.
+- Already a share link: `https://app.trendtrack.io/share/ads/<slug>` or
+  `https://app.trendtrack.io/en/share/ad/<token>` (the app's Share button) → use it as-is. `scan_ad`
+  does not accept the `/en/share/ad/` form, so don't try to resolve it.
 - Any other TrendTrack ad URL, Meta Ad Library URL or ad id → `scan_ad(ad_identifier = <link>)` for
   the ad id, then `create_ad_share_link(ad_id)` → `shareUrl`. Use `scan_ad` for the id only, never
   as a source for the script.
 - Not an ad link at all (TikTok, YouTube, Instagram) → embed the URL directly; if Notion won't embed
   it, a plain link line.
 
-The page's `URL` property always gets the link **exactly as the user gave it**.
+**Check it's public, every run.** Load it in a fresh headless browser with no cookies:
+
+```bash
+node .claude/skills/founder-ad/scripts/check_share.js "<link>" <scratchpad>/share.png
+```
+
+Public means: `status: 200`, the final URL is still the share URL (no redirect to a login page),
+`login form: 0`, and the body text shows the ad (advertiser name, ad copy, `has <video>: 1` for a
+video ad). Look at the screenshot to rule out a login wall over the ad. A sign-up prompt in a corner,
+and locked tabs (Product & shop, Transcript), are normal for public links. The video itself won't
+play in the sandbox because TrendTrack's media hosts are blocked; that's the sandbox, not the link.
+
+If it isn't public, get the ad id and make one with `create_ad_share_link(ad_id)`, then check that
+link too. If you can't get a public link, tell the user before filing.
+
+The page's `URL` property gets the link as the user gave it once it passes the check, or the
+public share link you made if theirs didn't.
 
 ### 3. Pull the live product page
 
@@ -175,7 +194,8 @@ just created, and nothing else.
 
 Keep it scannable:
 
-1. **Link** to the Notion page, with product and persona.
+1. **Link** to the Notion page, with product and persona, and whether the inspo link passed the
+   public check.
 2. **Why the inspo worked**, in one sentence.
 3. **Structure map.** Inspo beat → our beat, one line each.
 4. **Why this persona**, in one line.

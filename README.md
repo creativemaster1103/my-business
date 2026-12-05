@@ -116,14 +116,17 @@ The page follows the database template: `### Ad Inspo` (embed + the inspo script
 `### Full Script:` (concept, shoot setup, HOOK/BODY/CTA tables, caption + disclaimer, deliverables).
 The breakdown, source-to-script mapping and claims-gate results come back in chat.
 
-**Needs:** Notion and Trend Track MCP connectors, and network access to `hoolest.com` (added to the
-Default environment's allowed hosts on 2026-12-05).
+**Needs:** Notion and Trend Track MCP connectors, and network access to `hoolest.com` and
+`app.trendtrack.io` (both added to the Default environment's allowed hosts on 2026-12-05). The
+TrendTrack host is only for loading the inspo share link logged out, to prove anyone can view it;
+all TrendTrack data still comes through the MCP connector.
 
 | Path | What |
 |---|---|
 | `.claude/skills/founder-ad/SKILL.md` | The pipeline |
 | `.claude/skills/founder-ad/references/founder-and-products.md` | Nick's story and voice, personas, product facts, say/don't-say, known PDP contradictions, disclaimers, claims gate |
 | `.claude/skills/founder-ad/references/notion-template.md` | Database IDs, properties, page layout |
+| `.claude/skills/founder-ad/scripts/check_share.js` | Loads a share link in a logged-out browser to prove it's public |
 
 It never writes to the Video Brief database, assigns HPT numbers, moves a page past `Scripting`, or
 edits a page it didn't create that run.
