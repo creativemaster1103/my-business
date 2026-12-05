@@ -36,6 +36,8 @@ Read all three at the start of every run. They are short, and the claim rules ar
 
 You need **the inspo script**, **the inspo link**, **the product**, **the awareness level for the
 hooks** and, for Hoolest Mini, **the offer**. Ask for whatever is missing, all in one message.
+**Ask first, then wait.** Don't analyse, write or file anything until the answers are in. That
+includes existing pages: never label or rewrite a page's hooks by your own read of their level; ask.
 
 **The user supplies the inspo, always.** Never go looking for one: don't browse TrendTrack, pull
 from a favorites folder, or pick an ad for them, even to "test".
