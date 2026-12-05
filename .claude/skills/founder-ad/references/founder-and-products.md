@@ -103,22 +103,80 @@ Rule: *panic as a moment* is usable ("that moment panic hits", his scholarship s
 condition* is not ("panic attacks", "panic disorder", "stops panic"). This is a judgment call: flag
 every use of the word in the chat report so Mark sees it.
 
-**Four places the Mini PDP contradicts itself — say neither side**
+**Seven places the Mini's pages contradict each other — say neither side**
 
-1. **Guarantee fees.** "1-Minute Calm Guarantee… No shipping or restocking fees" vs the FAQ's "full
-   refund (minus a $10 processing fee)". → Say only "30-day money-back guarantee". Not "1-minute",
+The PDP and the four landing pages below, as read on 2026-12-05.
+
+1. **Guarantee fees.** "1-Minute Calm Guarantee… No shipping or restocking fees" (PDP, all three
+   reasons pages) vs the PDP FAQ's "full refund (minus a $10 processing fee)". The landing pages add
+   "returned in like-new condition". → Say only "30-day money-back guarantee". Not "1-minute",
    nothing about fees.
-2. **Gel tip life.** "Lasts ~14 days with daily use" (2 pairs = 28 days) vs FAQ "Each pair lasts up to
-   1 week or 20 uses". → Don't state a tip lifespan.
+2. **Gel tip life.** "Lasts ~14 days with daily use" (PDP), "about two weeks" / "last for weeks"
+   (landing pages), "up to 2 weeks or about 20 uses" (bundles) vs the PDP FAQ's "up to 1 week or 20
+   uses". → Don't state a tip lifespan.
 3. **Breathing guide / modes.** The FAQ mentions a "built-in slow-breathing pacer mode" and the "Five
-   Unique Use Cases" section describes breathing guidance, but the Mini vs Prime table says the Mini
-   is **one mode, stimulation only** — the five modes and guided breathing are VeRelief Prime. → Never
-   give the Mini modes or a breathing guide. "Three slow breaths" as something *Nick* does is fine; as
-   a device feature it is not.
-4. **Customer count.** 19,879+ customers / 20,000+ professionals (Mini page) vs 40,000+ customers
-   (PEMF page). → Don't cite a customer count.
+   Unique Use Cases" section describes breathing guidance, but the Mini vs Prime table and the bundles
+   page say the Mini is **one mode, stimulation only**; the five modes and guided breathing are
+   VeRelief Prime. → Never give the Mini modes or a breathing guide. "Three slow breaths" as something
+   *Nick* does is fine; as a device feature it is not.
+4. **Customer and professional counts.** 19,879+ customers (PDP, and the landing pages' own buy box)
+   vs 60,000+ users (landing pages) vs 40,000+ customers (PEMF page); 20,000+ professionals (PDP) vs
+   30,000+ (landing pages). → Don't cite a count.
+5. **What the 94% is.** "94% first use success rate in clinical trials… proven in placebo controlled
+   studies" (7-reasons) vs "in a real-world survey of first responders, 94% said they felt calmer"
+   (dark page) vs "1,000+ first responders studied" (PDP). → Never call it clinical. It stays in the
+   sign-off-only stats; if Mark signs off, only as "in a survey of first responders".
+6. **Bundle prices.** 5 Minis are $298 ("Buy 2, get 3 free", $59.60 a Mini) on the three reasons
+   pages but $395 ($79 a Mini) on the PDP and `/pages/bundles`. "Save up to" reads 47% (PDP), 50%
+   (site banner), 67% (reasons pages) and 71% (bundles). → The offer comes from the user every run;
+   any price in the script must match the page that ad will send traffic to. If it doesn't, flag it.
+7. **Stock.** The PDP says the "second release sold out in 13 days, restock ships mid-December"; the
+   landing pages and bundles say orders ship in 1–2 business days. → No stock, sell-out or ship-time
+   lines.
 
 Re-check these each run. If the site has been fixed, update this section.
+
+#### Mini landing pages
+
+Read these with the PDP in every Mini run (SKILL.md step 3). Each one has its own angle and offer.
+
+| Page | Angle | Audience |
+|---|---|---|
+| `https://hoolest.com/pages/hoolest-mini-7-reasons-dark` | "7 Reasons High Performers Are Switching To This Handheld Stress Reset": the pitch, flights, hard conversations, the drive home, the racing mind at night | High Performer |
+| `https://hoolest.com/pages/hoolest-mini-7-reasons-to-switch` | "7 Reasons Over 60,000 People Have Switched": a screen-free two-minute reset vs breathing apps and supplements | Broad stress; Wire Lifer |
+| `https://hoolest.com/pages/hoolest-mini-7-reasons` | "7 Reasons Women With Panic Attacks Use Hoolest Mini" | Condition-framed. Mine it for structure only; its headline framing is never usable |
+| `https://hoolest.com/pages/bundles` | Holiday bundles: Minis ×1/3/5/10/30, gel tip packs, GABA, Hoolest Sleep drops, the PEMF Ultimate bundle | Gifting, teams |
+
+**Also usable, from the landing pages:**
+
+- Session length "30 seconds to 2 minutes"; "a full reset takes about two minutes"; "starts in two
+  seconds", "one press to start".
+- Screen-free: "no app, no phone, no screen", "nothing to scroll", "no tracking your private data".
+- "Not another relaxation wearable": no ring, no band, no headset, nothing to wear all day.
+- Feels like "a gentle tingle, a soft buzz, and brief warmth". "A massage for the mind" (the
+  7-reasons page's "for your brain" is the same idea; prefer "mind").
+- Rechargeable battery, 1+ week per charge.
+- Category comparison, never a named brand: vs TENS units (wired pads, built for muscle relief) and
+  neck wearables (worn on the neck, gel paste).
+- Parked-car use: "Two minutes in the parked car… walk in calmer and present for the people who
+  matter." Always with "Use while parked. Never use while driving."
+- "The Brain Reset" is the landing pages' name for the stimulation. Usable as a name, never with an
+  outcome attached ("stops the panic signal in the brain" is a condition claim).
+- Founder, dark page: "a former elite athlete with a Ph.D. in biomedical engineering"; "I couldn't
+  calm my nervous system in high-pressure moments. I couldn't breathe. There was nowhere to meditate…
+  and there was no way I was going to wear one of those wonky relaxation wearables in public."
+
+**Held back, from the landing pages** (same rules as the PDP table above):
+
+| Type | On the landing pages | Rule |
+|---|---|---|
+| Stats | 36% vs 18% state-anxiety drop (performance anxiety study) · 31% vs 0% HRV rise vs sham (Hool & Carpenter, 2020) · "reclaimed 30+ minutes of their day" · "1M+ sessions logged" · "calm can last up to 30 minutes" | Mark's sign-off per script |
+| Endorsement | "1,000+ therapists and clinicians have shared Hoolest" · "Clinicians' Choice" | Mark's sign-off per script |
+| Third-party stats | Headspace Health "31% after 30 days" · NIMH "40% do nothing" | Never: named-source comparisons |
+| Safety absolutes | "No side effects found", "no difference in safety compared to a fake device", "Safer than doing nothing" | Never |
+| Medication | "Drugs make you feel like zombie", "Pills dulled my mind" | Never: disparages medication |
+| Conditions | "Women with panic attacks", "stops the panic signal", "calm a panic spiral" | Never |
+| Scarcity | "Sell-out risk: high", countdown timers | Never |
 
 **End card** (house convention, HPT149): `Not FDA-cleared. Not intended to treat any condition.
 Individual results vary.`
@@ -227,8 +285,8 @@ Run the finished script through every check. Any failure blocks filing until it'
 8. **Wrong product's feature?** (Mini given modes or a breathing guide; pouches made instant; PEMF
    given clinical outcomes) → Fix.
 9. **Price or offer in the script?** → Must be the offer the user named this run, with any price
-   matching today's live JSON. If the live page doesn't show that offer (it may run on a landing
-   page), keep it and flag it. No CTA in the script → cut it. Note the date in the report.
+   matching the live page that ad sends traffic to (the PDP JSON, or a rendered landing page). If no
+   page shows that offer, keep it and flag it. No CTA in the script → cut it. Note the date in the report.
 10. **Disclaimer line (the end card) present, for the right product?** The script ends with it. Mini: the end card
     above. GABA: `*These statements have not been evaluated by the Food and Drug Administration. This
     product is not intended to diagnose, treat, cure, or prevent any disease.` PEMF Mini Max: `A

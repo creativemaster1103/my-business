@@ -106,7 +106,7 @@ Or just paste a script and link and ask for "a founder version".
 
 ```
 inspo script + link
-      ↓  pull live price/offer/claims from hoolest.com
+      ↓  pull live price/offer/claims from hoolest.com (PDP + Mini landing pages)
       ↓  take the inspo apart: block map, hook mechanism, angle, objection, proof, pace
       ↓  pick persona (High Performer / Wire Lifer / Off Ramper / Sleep Struggler / HRV Hunter)
       ↓  rewrite: keep the structure, replace every word: 5 hooks at the chosen awareness level(s) + 1 shared body, no CTA
@@ -131,6 +131,7 @@ to read the video file's address; Notion's servers fetch the video itself.
 | `.claude/skills/founder-ad/references/founder-and-products.md` | Nick's story and voice, personas, product facts, say/don't-say, known PDP contradictions, disclaimers, claims gate |
 | `.claude/skills/founder-ad/references/awareness-levels.md` | The five awareness levels and how hooks are written at each |
 | `.claude/skills/founder-ad/references/notion-template.md` | Database IDs, properties, page layout |
+| `.claude/skills/founder-ad/scripts/page_text.js` | Renders a landing page and prints its text, prices included |
 | `.claude/skills/founder-ad/scripts/check_share.js` | Loads a share link in a logged-out browser to prove it's public and print the video file URL |
 
 It never writes to the Video Brief database, assigns HPT numbers, moves a page past `Scripting`, or

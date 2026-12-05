@@ -28,7 +28,7 @@ Read all three at the start of every run. They are short, and the claim rules ar
 | **Notion** connector | Filing the page | Stop and name it. Don't hand over a page to paste unless the user asks. |
 | **Trend Track MCP** connector | Turning a non-share link into a share link | Ask the user for the share link from TrendTrack's Share button. |
 | Network access to `app.trendtrack.io` | Checking the inspo link opens for a logged-out viewer, and reading the video file URL off it | Tell the user you couldn't verify it's public, ask them to open it in a private window, and embed the link instead of uploading the video. |
-| Network access to `hoolest.com` | Live price, offer, claim check | Stop and say `hoolest.com` must be allowed in the environment's network settings. Don't fall back to the snapshot prices in the reference. |
+| Network access to `hoolest.com` | Live price, offer, claim check (PDP and the Mini landing pages) | Stop and say `hoolest.com` must be allowed in the environment's network settings. Don't fall back to the snapshot prices in the reference. |
 
 ## Run it
 
@@ -109,6 +109,18 @@ curl -sSL --max-time 30 -o "$D/$H.html" "https://hoolest.com/products/$H"
 
 Read variant prices from the JSON. Strip the HTML to text (drop `script`/`style`/`svg`) and read
 the offer banner, the guarantee wording and the FAQ.
+
+**Hoolest Mini: read its landing pages too** (listed in `founder-and-products.md`). Their prices
+and countdowns are filled in by JavaScript, so render them rather than curl:
+
+```bash
+for P in hoolest-mini-7-reasons-dark hoolest-mini-7-reasons-to-switch hoolest-mini-7-reasons bundles; do
+  node .claude/skills/founder-ad/scripts/page_text.js "https://hoolest.com/pages/$P" > "$D/$P.txt"
+done
+```
+
+A claim is usable if it's on the PDP or one of these pages and the reference allows it. The price in
+the offer the user named must match the page that ad will send traffic to.
 
 Compare with `founder-and-products.md`. Anything that changed (a new price, a fixed contradiction, a
 new claim on the page) goes in the chat report under **Site drift**. Use the live value in the
