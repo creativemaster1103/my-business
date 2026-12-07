@@ -11,6 +11,9 @@ State University. Created VeRelief, then the Hoolest Mini.
 
 On-screen lower third, as the house drafts use it: `DR. NICK HOOL · FOUNDER, HOOLEST`.
 
+**When a script leans on him as founder, it says the company.** "I'm Nick, founder of Hoolest", "I
+started Hoolest because…". Not "I'm the founder" or "I started this company" on its own.
+
 ### His story, in his words (hoolest.com, Hoolest Mini page)
 
 > I lost $40,000 in golf scholarships because panic hit me out of nowhere for a year straight. I

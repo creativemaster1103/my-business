@@ -186,6 +186,13 @@ doctor's authority, a customer's before-and-after), Nick's own story does the jo
 that cost him his golf scholarships, eight years of biomedical engineering, building the thing
 himself. Use what he can honestly say. Don't give him an experience the site doesn't.
 
+**Name the company whenever Nick is the founder in the line.** Any line that leans on him as founder
+or builder (introducing himself, "I started…", "I built…") names Hoolest: "I'm Nick, founder of
+Hoolest", "I started Hoolest because…", "I built the Hoolest Mini". Never a bare "I'm the founder",
+"this company" or "the thing I built" as his only introduction. A hook is watched on its own, so a
+hook that introduces Nick names Hoolest itself; and the body names Hoolest at least once, so viewers
+from every hook hear it.
+
 **Hooks.** Default five, one shared body. Every hook sits at the awareness level the user chose
 (one level, or two split 3/2; `awareness-levels.md`). Within that, five **different mechanisms**, not
 five wordings of one line. H1 is the inspo's own mechanism, rebuilt at the chosen level; H2 to H5
@@ -203,7 +210,7 @@ person, a crowd or a location he can't get to by himself.
    to the beat where our script does the same job the inspo's hook did, the remake failed.
 
 **Self-check before the gate:** each hook passes the per-hook awareness check in
-`awareness-levels.md`, and no run of four or more words shared with the inspo, except product-neutral
+`awareness-levels.md`, every founder line names Hoolest, and no run of four or more words shared with the inspo, except product-neutral
 glue ("if you're one of", "link below"). Read the inspo, then ours, aloud.
 
 ### 7. Claims gate
