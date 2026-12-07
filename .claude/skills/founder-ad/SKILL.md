@@ -200,7 +200,7 @@ Every use of the word "panic" gets flagged in the report, even when it passes.
 
 ### 8. File it in Notion
 
-Check for a duplicate first. Query the data source for a row with the same `Angle name`. If one
+Check for a duplicate first. Query the data source for a row with the same `Concept name`. If one
 exists, give this one a different name, or ask whether it's a new version. Never edit or delete an
 existing row.
 
@@ -216,7 +216,8 @@ notion-create-pages(
   pages  = [{
     icon: "🏆",
     properties: {
-      "Angle name": "<angle name>",
+      "Concept name":  "<concept name>",
+      "Founder Angle": "<Why Started Interview | Founder Offer | Demo to Camera | Vs Cheaper Brand | Underdog Story | Why We made it | Craftmanship>",
       "Product":    "<Hoolest Mini | GABA Pouches | PEMF Mini Max>",
       "Persona":    "<High Performer | Wire Lifer | Off Ramper | Sleep Struggler | HRV Hunter>",
       "Status":     "Scripting"

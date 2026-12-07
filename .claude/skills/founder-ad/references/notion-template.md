@@ -18,11 +18,13 @@ founder script into production, that happens in the Video Brief database by hand
 
 ## Properties
 
-Set these four. Names and option values must match exactly, spelling included.
+Set these five. Names and option values must match exactly, spelling included. The schema changes:
+if a name or value is rejected, re-`fetch` the data source and use what it lists.
 
 | Property | Type | Value |
 |---|---|---|
-| `Angle name` | title | Short descriptive name for the angle, house style: `Massage Gun Buyers`, `Stress Wearables`, `I'm Fine Gift`. No em-dashes. Name *our* angle, not the inspo brand. |
+| `Concept name` | title | Short descriptive name for our concept, house style: `Not Ready To Go Inside`, `Calm Saved For Later`. No em-dashes. Name *our* concept, not the inspo brand. |
+| `Founder Angle` | select | The founder-ad format the inspo uses, kept in ours (see below). |
 | `Product` | select | `Hoolest Mini` / `GABA Pouches` / `PEMF Mini Max`, whichever the user named this run. |
 | `Persona` | select | `High Performer` / `Wire Lifer` / `Off Ramper` / `Sleep Struggler` / `HRV Hunter` (spelling as in the DB). |
 | `Status` | status | `Scripting`. The skill never moves a page past this; Mark does. |
@@ -32,6 +34,21 @@ inspo link, a share link or a product link in it. (When a call needs to name it,
 `userDefined:URL`.)
 
 Page icon: **🏆** (the template's).
+
+**Picking `Founder Angle`.** Match the inspo's format, which "structure only" keeps:
+
+| Value (exact) | The inspo is… |
+|---|---|
+| `Why Started Interview` | the founder telling why they started the company, origin moment first (the Pairs sock drawer) |
+| `Why We made it` | the reason the product exists: the problem it was built for, more than the founder's own story |
+| `Founder Offer` | the founder presenting a deal: why it exists, what you get, the price (the MFi buy-one-get-one) |
+| `Demo to Camera` | the founder showing the product working, hands-on |
+| `Vs Cheaper Brand` | why it costs more than the cheap version, and what that buys you |
+| `Underdog Story` | the small brand against the giants, or the struggle to get here |
+| `Craftmanship` | how it's made: materials, process, details |
+
+Say which one you picked, and why, in the chat report. Mark sets these by hand too, so he can
+override it.
 
 ## Page body
 
