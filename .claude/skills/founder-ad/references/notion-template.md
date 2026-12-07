@@ -49,7 +49,7 @@ Mirror the template exactly. It is two headings, each followed by one thing:
 
 Nothing above, between or after them: no callouts, no concept line, no shoot setup, no tables, no
 caption, no deliverables. The page holds the script only; the shoot brief is built later, by hand,
-when the page moves to `Brief In progress`.
+after `Scripting`. (Status options read 2026-12-07: `Scripting`, `Ready to Film`, `Content to Review`, `Need Revisions`, `Done`.)
 
 ### `### Ad Inspo`: the inspo video, uploaded
 
