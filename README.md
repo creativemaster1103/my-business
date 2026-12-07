@@ -111,7 +111,7 @@ inspo script + link
       ↓  pick persona (High Performer / Wire Lifer / Off Ramper / Sleep Struggler / HRV Hunter)
       ↓  rewrite: keep the structure, replace every word: 5 hooks at the chosen awareness level(s) + 1 shared body, no CTA
       ↓  10-point claims gate against the live product page
-Notion → Founder Ad Brief Database → Founder Video Brief (Status: Scripting)
+Notion → Founder Ad Brief Database → Founder Video Brief (Status: Ready to Film)
 ```
 
 The page mirrors the database template and nothing more: `### Ad Inspo` (the inspo video,
@@ -134,5 +134,5 @@ to read the video file's address; Notion's servers fetch the video itself.
 | `.claude/skills/founder-ad/scripts/page_text.js` | Renders a landing page and prints its text, prices included |
 | `.claude/skills/founder-ad/scripts/check_share.js` | Loads a share link in a logged-out browser to prove it's public and print the video file URL |
 
-It never writes to the Video Brief database, assigns HPT numbers, moves a page past `Scripting`, or
+It never writes to the Video Brief database, assigns HPT numbers, moves a page past `Ready to Film`, or
 edits a page it didn't create that run.

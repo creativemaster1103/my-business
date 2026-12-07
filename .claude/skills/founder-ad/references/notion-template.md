@@ -27,7 +27,7 @@ if a name or value is rejected, re-`fetch` the data source and use what it lists
 | `Founder Angle` | select | The founder-ad format the inspo uses, kept in ours (see below). |
 | `Product` | select | `Hoolest Mini` / `GABA Pouches` / `PEMF Mini Max`, whichever the user named this run. |
 | `Persona` | select | `High Performer` / `Wire Lifer` / `Off Ramper` / `Sleep Struggler` / `HRV Hunter` (spelling as in the DB). |
-| `Status` | status | `Scripting`. The skill never moves a page past this; Mark does. |
+| `Status` | status | Create it as `Scripting`; once the page is fetched back and checked, move it to `Ready to Film` (SKILL.md step 8). The skill never moves a page past that; Mark does. |
 
 **Leave `URL` empty.** It is reserved for Nick's finished video, added later by hand. Never put the
 inspo link, a share link or a product link in it. (When a call needs to name it, it's
@@ -66,7 +66,7 @@ Mirror the template exactly. It is two headings, each followed by one thing:
 
 Nothing above, between or after them: no callouts, no concept line, no shoot setup, no tables, no
 caption, no deliverables. The page holds the script only; the shoot brief is built later, by hand,
-after `Scripting`. (Status options read 2026-12-07: `Scripting`, `Ready to Film`, `Content to Review`, `Need Revisions`, `Done`.)
+once it's `Ready to Film`. (Status options read 2026-12-07: `Scripting`, `Ready to Film`, `Content to Review`, `Need Revisions`, `Done`.)
 
 ### `### Ad Inspo`: the inspo video, uploaded
 

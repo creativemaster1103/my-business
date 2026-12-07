@@ -234,6 +234,10 @@ Fetch the page back once. Check: the two headings are there verbatim and nothing
 Ad Inspo holds a `<video>` block (its source now reads `notion-file-block://…`); `URL` is empty. If
 something broke, fix that page, the one you just created, and nothing else.
 
+**Then move it to `Ready to Film`**, once the check passes:
+`notion-update-page(page_id = <new page>, command = "update_properties", properties = { "Status": "Ready to Film" })`.
+If the check fails and you can't fix it, leave it at `Scripting` and say why in the report.
+
 ### 9. Report in chat
 
 Keep it scannable:
@@ -252,7 +256,7 @@ Keep it scannable:
 
 - Write to the `Video Brief` database, assign an HPT number or generate filenames. Promotion to
   production is Mark's call, made by hand.
-- Move a page past `Scripting`.
+- Move a page past `Ready to Film`.
 - Edit or delete any existing Notion page except the one created this run.
 - Reuse the inspo's words, claims, proof or offer.
 - Find or choose the inspo. The user always supplies the script and link.
