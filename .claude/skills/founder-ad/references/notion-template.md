@@ -24,7 +24,7 @@ if a name or value is rejected, re-`fetch` the data source and use what it lists
 | Property | Type | Value |
 |---|---|---|
 | `Concept name` | title | Short descriptive name for our concept, house style: `Not Ready To Go Inside`, `Calm Saved For Later`. No em-dashes. Name *our* concept, not the inspo brand. |
-| `Founder Angle` | select | The founder-ad format the inspo uses, kept in ours (see below). |
+| `Founder Angle` | select | The user's pick at step 1; the option you recommend is the one matching the inspo's format (see below). |
 | `Product` | select | `Hoolest Mini` / `GABA Pouches` / `PEMF Mini Max`, whichever the user named this run. |
 | `Persona` | select | `High Performer` / `Wire Lifer` / `Off Ramper` / `Sleep Struggler` / `HRV Hunter` (spelling as in the DB). |
 | `Status` | status | Create it as `Scripting`; once the page is fetched back and checked, move it to `Ready to Film` (SKILL.md step 8). The skill never moves a page past that; Mark does. |
@@ -35,7 +35,8 @@ inspo link, a share link or a product link in it. (When a call needs to name it,
 
 Page icon: **🏆** (the template's).
 
-**Picking `Founder Angle`.** Match the inspo's format, which "structure only" keeps:
+**Recommending `Founder Angle`.** The user picks it at step 1. Recommend the value matching the inspo's format,
+which "structure only" keeps:
 
 | Value (exact) | The inspo is… |
 |---|---|
@@ -47,8 +48,7 @@ Page icon: **🏆** (the template's).
 | `Underdog Story` | the small brand against the giants, or the struggle to get here |
 | `Craftmanship` | how it's made: materials, process, details |
 
-Say which one you picked, and why, in the chat report. Mark sets these by hand too, so he can
-override it.
+File the value the user picked, even if it differs from your recommendation.
 
 ## Page body
 

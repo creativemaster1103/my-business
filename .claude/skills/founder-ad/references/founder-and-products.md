@@ -280,7 +280,7 @@ Run the finished script through every check. Any failure blocks filing until it'
    words don't.
 5. **The inspo product's claim shape carried over?** (A supplement's "take two before bed" on a
    device; a skincare "visible results in 7 days" anywhere.) → Re-derive from this file.
-6. **Touches one of the four Mini contradictions?** → Remove the line.
+6. **Touches one of the seven Mini contradictions?** → Remove the line.
 7. **Superlative, scarcity or urgency?** ("only", "best", "selling out", countdowns) → Cut.
 8. **Wrong product's feature?** (Mini given modes or a breathing guide; pouches made instant; PEMF
    given clinical outcomes) → Fix.

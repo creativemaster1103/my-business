@@ -93,10 +93,10 @@ stretch. Until that is confirmed, the conservative set stands.
 Turns an inspiration ad into a script for Nick to shoot solo, for one Hoolest product, and files it
 in Notion.
 
-**You give it:** the inspo script (pasted), the inspo link (TrendTrack), the product (Hoolest
-Mini, GABA Pouches or PEMF Mini Max), the awareness level for the hooks (1 or 2 of Schwartz's five)
-and, for Hoolest Mini, the offer. It always asks for the product, the awareness level and the Mini
-offer rather than guessing.
+**You give it:** the inspo script (pasted) and the inspo link (TrendTrack). It then asks you to
+select, from clickable options, the product (Hoolest Mini, GABA Pouches or PEMF Mini Max), the
+awareness level for the hooks (1 or 2 of Schwartz's five), the offer (live prices) and the Founder
+Angle, with its recommendation first. It never guesses these.
 
 ```
 /founder-ad

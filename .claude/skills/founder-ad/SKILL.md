@@ -15,7 +15,7 @@ One run = one inspo = one Notion page: the inspo video, then Nick's script (5 ho
 
 | File | Read it for |
 |---|---|
-| `references/founder-and-products.md` | Nick's story and voice, the five personas, per-product facts and claims, the four known PDP contradictions, disclaimers, **the claims gate** |
+| `references/founder-and-products.md` | Nick's story and voice, the five personas, per-product facts and claims, the seven places the Mini's pages contradict each other, disclaimers, **the claims gate** |
 | `references/awareness-levels.md` | The five awareness levels, what a hook does at each, how to split hooks across two levels |
 | `references/notion-template.md` | Database IDs, property values, the exact page layout (mirrors the DB template) |
 
@@ -34,31 +34,46 @@ Read all three at the start of every run. They are short, and the claim rules ar
 
 ### 1. Get the inputs
 
-You need **the inspo script**, **the inspo link**, **the product**, **the awareness level for the
-hooks** and, for Hoolest Mini, **the offer**. Ask for whatever is missing, all in one message.
+You need **the inspo script** and **the inspo link**, pasted by the user, plus four choices:
+**the product**, **the awareness level for the hooks**, **the offer** and **the Founder Angle**.
 **Ask first, then wait.** Don't analyse, write or file anything until the answers are in. That
 includes existing pages: never label or rewrite a page's hooks by your own read of their level; ask.
+The one thing you may do before asking is the live pull in step 3, so the offer options carry
+today's prices.
+
+**Let the user select at every checkpoint.** Ask the four choices as selectable questions, all in
+one `AskUserQuestion` call, rather than in prose. Skip any question the request already answers
+("Hoolest Mini, Solution-aware, Starter Pack" answers three). A missing script or link is the only
+thing asked in plain text.
+
+How to write the questions:
+
+- Each one stands on its own: the user may see only the dialog. Name the inspo in a few words in
+  the question ("the Polar Recovery 'we're not the cheapest' inspo").
+- 2 to 4 options, single-select. The user can always type their own answer ("Other").
+- Where you have a recommendation, put it first with ` (Recommended)` at the end of its label, and
+  give the reason in its description, in one line.
+
+| Checkpoint | Header | Options |
+|---|---|---|
+| Product | `Product` | Hoolest Mini · PEMF Mini Max · GABA Pouches. Recommend the one the inspo's mechanism suits best. |
+| Awareness level | `Awareness` | Up to four combinations of one or two levels, never more than two in an option: the inspo's own level or pair first (Recommended), then the nearest alternatives, e.g. `Solution + Product-aware`, `Solution-aware only`, `Product-aware only`, `Problem + Solution-aware`. Say in the question which level the inspo is written for. A two-level option splits 3/2, first-named level first. |
+| Offer | `Offer` | The offers live on hoolest.com today, each with its price from the step 3 pull (e.g. `Mini $99 Starter Pack`, `Mini 3 for $267`), plus `No offer`. No recommendation: offers rotate and the user decides. For PEMF Mini Max or GABA Pouches, use an offer only if the user picks one. |
+| Founder Angle | `Angle` | The `Founder Angle` value matching the inspo's format first (Recommended), then the three nearest others (`notion-template.md`). |
+
+The answers are final for the run. If an answer comes back as free text ("Other"), use it as given;
+if it's ambiguous (say, three awareness levels), ask that one question again.
 
 **The user supplies the inspo, always.** Never go looking for one: don't browse TrendTrack, pull
 from a favorites folder, or pick an ad for them, even to "test".
 
-**Always get the product from the user.** Hoolest Mini is most runs, but GABA Pouches and PEMF Mini
-Max come up, and the user wants to choose every time. If the request names it, that's the answer.
-Otherwise ask, even when the inspo obviously suits one product; you can say which one you'd pick and
-why.
+**Always get the product, the awareness level and the Mini offer from the user**, even when the
+inspo obviously suits one product or level; recommend, but the user decides. Every hook of the
+concept sits at the level or levels chosen (`awareness-levels.md`). Mini offers rotate (guarantee,
+bundles, sale pricing), so never pick one from the product page or the reference file.
 
-**Hoolest Mini: always ask which offer this ad runs with.** Mini offers rotate (guarantee, bundles,
-sale pricing), so never pick one from the product page or the reference file. If the request names
-the offer, that's the answer. For GABA Pouches and PEMF Mini Max, use an offer only if the user names
-one.
-
-**Always ask which awareness level the hooks use: 1 or 2 levels.** The options are Unaware,
-Problem-aware, Solution-aware, Product-aware and Most aware (`awareness-levels.md`). Every hook of
-the concept sits at the level or levels chosen. You can say which level the inspo is written for and
-recommend one, but the user decides. If they give more than two, ask them to narrow it to two.
-
-Optional overrides the user may give, which win over the defaults here: persona, number of hooks
-(default 5), target length.
+Optional overrides the user may give, which win over the defaults here: persona (otherwise your
+pick, step 5), number of hooks (default 5), target length.
 
 ### 2. Resolve the inspo
 
@@ -217,7 +232,7 @@ notion-create-pages(
     icon: "🏆",
     properties: {
       "Concept name":  "<concept name>",
-      "Founder Angle": "<Why Started Interview | Founder Offer | Demo to Camera | Vs Cheaper Brand | Underdog Story | Why We made it | Craftmanship>",
+      "Founder Angle": "<the user's pick: Why Started Interview | Founder Offer | Demo to Camera | Vs Cheaper Brand | Underdog Story | Why We made it | Craftmanship>",
       "Product":    "<Hoolest Mini | GABA Pouches | PEMF Mini Max>",
       "Persona":    "<High Performer | Wire Lifer | Off Ramper | Sleep Struggler | HRV Hunter>",
       "Status":     "Scripting"
@@ -242,7 +257,7 @@ If the check fails and you can't fix it, leave it at `Scripting` and say why in 
 
 Keep it scannable:
 
-1. **Link** to the Notion page, with product, offer, awareness level(s) and persona, whether the inspo link passed the public
+1. **Link** to the Notion page, with product, offer, awareness level(s), Founder Angle and persona, whether the inspo link passed the public
    check, and whether the inspo video uploaded (or fell back to an embed).
 2. **Why the inspo worked**, in one sentence.
 3. **Structure map.** Inspo beat → our beat, one line each. Note the inspo's awareness level
