@@ -25,6 +25,14 @@ libraries:
 # handhelds read closely enough on camera that clips cross over, and the library is
 # overwhelmingly tagged VeRelief Prime, so strict gating would starve every Mini brief.
 #
+# Mark restated this on 2026-12-08 with the reason: the Hoolest Mini IS a small version
+# of the VeRelief Prime. So this sharing OUTRANKS a brief instruction that says
+# "Hoolest Mini footage only" or "no VeRelief Prime clips". HPT154 carried exactly that
+# line; honouring it literally left 3 clips for 17 beats. Mark overruled it. Treat a
+# Mini-only / Prime-only line in a brief as about which DEVICE the ad is selling, not
+# about which clips may be cut — unless the brief says why in device terms. Flag it in
+# the report; do not silently narrow the pool.
+#
 # PEMF stays separate in BOTH directions. The loop looks nothing like the handheld;
 # a loop clip in a Mini ad is a wrong-product ad, not a loose match.
 product_pools:

@@ -69,15 +69,27 @@ The collection is three databases under **🎬 Mark Broll Collection**. All thre
 
 Read `config/broll-sources.yml` for which pool a brief's Product draws from. In short:
 
-- **Hoolest Mini and VeRelief Prime share one pool.** Mark's call — the two devices are close
-  enough in frame that clips cross over. Both read Broll Compilation + VeRelief & Mini Reactions.
+- **Hoolest Mini and VeRelief Prime share one pool.** Mark's call — the Mini *is* a small
+  version of the Prime, so clips cross over. Both read Broll Compilation + VeRelief & Mini
+  Reactions. **This outranks a brief that says "Hoolest Mini footage only" or "no VeRelief
+  Prime clips."** HPT154 carried that exact line; obeying it literally left 3 clips for 17
+  beats. Read a Mini-only / Prime-only line as which *device the ad sells*, not which clips
+  may be cut. Say in the report that you read it that way — never narrow the pool silently.
 - **PEMF Mini Max is its own pool.** The loop looks nothing like the handheld. Never cross it
   with the Mini/Prime pool in either direction.
 - **GABA Pouches has no b-roll database at all.** Stop and tell Mark; do not substitute device
   footage for a pouch ad.
 
-Pull with `mode: "rows"`, `limit: 100`. **Page until `has_more` is false** — Broll Compilation
-alone runs past 100 rows, and a single page silently hides most of the library. Hold every clip's
+Pull with **`mode: "view"`** and the view URL, `page_size: 100`. Rows mode caps at 100 with no
+cursor; view mode returns `next_cursor`, so pass it back as `start_cursor` until `has_more` is
+false. Broll Compilation is 149 rows over two pages; Reactions is 49 over one.
+
+| Database | View |
+|---|---|
+| Broll Compilation | `view://42a8fb5b-44b0-816b-9507-000cf84736c1` |
+| VeRelief & Mini Reactions | `view://42b8fb5b-44b0-817d-9ab0-000ccd012844` |
+
+A single page silently hides a third of the library. Hold every clip's
 description, Frame link and Product in memory before you start matching; matching against a
 partial library is how a good clip gets missed and a beat gets a "needs footage" note it did not
 deserve.
