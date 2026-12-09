@@ -58,7 +58,8 @@ a pass looking:
 - **Reactions** — the whole `VeRelief & Mini Reactions` database. Laughing, gasping, eyes closing,
   "whoa". Timecoded into longer files.
 - **Founder / talking head** — man in blue polo in a warehouse, man in Hoolest tee at a desk,
-  podcast two-shots. Many are captioned.
+  podcast two-shots. Many are captioned. **Do not use these** (Mark, 2026-12-09): no talking
+  heads in any brief.
 - **Product detail** — gel tips, electrodes, unboxing, 3D render, stop-motion flat-lay, X-ray scan.
 
 **Not in there:** medical imagery that is not the device (bloodwork, ECG, lab results), anatomy

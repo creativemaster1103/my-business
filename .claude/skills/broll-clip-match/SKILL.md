@@ -122,7 +122,7 @@ it safely either. Report the count and leave them.
 
 **One or two clips per cell, depending on how long the beat's copy runs** (Mark, 2026-12-09). A
 short beat (a hook, or a line of about 15 words or fewer) gets one clip. A longer beat gets two.
-On a talking-head beat, the talking head carries the time, so give one cutaway. Best clip first.
+Best clip first.
 
 Read the row's **Copy/Text Overlay** (the VO and supers), its **Note**, and its **Block label**
 together. The label carries the beat's job — "1. The runaround", "5. The Mini", "6. CTA" — and
@@ -137,6 +137,12 @@ that job constrains the shot more than any keyword in the VO does.
 | Demo / how it works | Hands fitting, placing at ear or neck, device powering on | A static desk still |
 | Proof / reaction | **VeRelief & Mini Reactions** — that database exists for exactly this beat | A staged product shot |
 | CTA / end card | Product on clean background, unboxing, packaging | A talking head mid-sentence |
+
+**No talking heads** (Mark, 2026-12-09). Never write "Nick talking head" into a Visual cell, and
+never pick a clip of someone talking to camera: skip any description that says `talks`,
+`talking`, `talking-head`, `explains`, `podcast`, or a selfie of someone talking. Founder scripts
+run as voiceover over B-roll. A clip of someone holding or using the device without speaking is
+fine.
 
 **Four traps:**
 

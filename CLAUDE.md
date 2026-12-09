@@ -25,7 +25,9 @@ whether or not a skill is running.
   `broll-clip-match` skill: 1–2 clips per cell depending on how long the beat's copy runs, each
   written as the clip's own description from the collection. Link about 40% of the clips to their
   Frame.io file and leave the rest as the name only. No A/B labels: put a blank line between two
-  clips. Write `⚠️ NEEDS FOOTAGE` where nothing fits. Hoolest Mini and VeRelief Prime
+  clips. **No talking heads:** never write "Nick talking head" and never pick a clip of someone
+  talking to camera; founder scripts run as voiceover over B-roll. Write `⚠️ NEEDS FOOTAGE`
+  where nothing fits. Hoolest Mini and VeRelief Prime
   share one clip pool, so never write "Hoolest Mini footage only" or "no VeRelief Prime clips".
   PEMF Mini Max has its own pool, and GABA Pouches has none.
 
