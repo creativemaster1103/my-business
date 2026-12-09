@@ -257,8 +257,9 @@ This analysis is what gets transferred. **We are copying the structure, never th
 
 **Ask Mark which product the recreation is for before writing anything.** Hoolest Mini,
 VeRelief Prime, PEMF Mini Max or GABA Pouches. This skill is named for VeRelief Prime, but that
-is not a default: ask every time, even when the last script used a product. Ask it together with
-the four gates (core desire, awareness stage, ad angle, persona).
+is not a default: ask every time, even when the last script used a product. In the same question
+round, ask whether the concept is Evergreen or for a seasonal promotion such as Holiday Sale.
+Ask both together with the four gates (core desire, awareness stage, ad angle, persona).
 
 Read `references/verelief-prime-brief.md` in full before writing a single line.
 

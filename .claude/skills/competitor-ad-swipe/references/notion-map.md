@@ -46,7 +46,7 @@ of rows.
 | `Strategist` | `Mark` |
 | `Avatar` | from analysis — `Wired Lifer` / `Sleep Struggler` / `HRV Hunter` / `Off-ramper` / `Multi` |
 | `Landing Page` | The page the concept is written to sell against |
-| `Event` | `Evergreen` unless the source ad is clearly seasonal |
+| `Event` | **Ask every time** whether the concept is `Evergreen` or for a seasonal promotion (e.g. `Holiday Sale`), and set what Mark says. Don't infer it from the source ad or the last brief. |
 | `Offer` | `NA` unless the rewrite carries a specific offer |
 | `Content Type` | **defaults to `AI VO`** — production method, not framework. Only change it if the user says so. It goes straight into filenames. |
 | `Editor` | `JM` — the default editor. Only differs if the user says so. |

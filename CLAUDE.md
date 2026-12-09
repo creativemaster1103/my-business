@@ -6,6 +6,9 @@ whether or not a skill is running.
 - **When Mark shares a script or ad to recreate, always ask which product it will use:** Hoolest
   Mini, VeRelief Prime, PEMF Mini Max or GABA Pouches. Never assume, even if the last script used
   a product.
+- **Also always ask whether the concept is Evergreen or for a seasonal promotion** (for example,
+  Holiday Sale). Never carry the last script's promotion over by assumption. The answer sets the
+  `Event` property and decides whether the script carries a sale offer.
 - Know the core desire (Life Force 8), awareness stage, ad angle and persona before writing. If
   any of them is missing, ask first. Ask together with the product question.
 - Ask before using the SB7 framework.
