@@ -180,14 +180,15 @@ match is worse than an admitted gap, because the gap gets fixed and the stretch 
 
 ```
 old_str:  <td>\n1. Who it's for\n</td>\n<td></td>
-new_str:  <td>\n1. Who it's for\n</td>\n<td>\nA — [desc](frame link)<br />B — [desc](frame link)\n</td>
+new_str:  <td>\n1. Who it's for\n</td>\n<td>\n[desc](frame link)<br /><br />desc\n</td>
 ```
 
 `<td></td>` on its own matches dozens of places on the page — the empty Note cells among them.
 Anchored this way the match is unique, and an empty Note cell two columns over is left alone.
 
-Cells are inline-only: `<br />` between options, never a newline or a list. Keep the three-line
-padding (`<td>`, content, `</td>`) that the surrounding cells use.
+Cells are inline-only: never a newline or a list. **No A/B labels** (Mark, 2026-12-09): separate
+two clips with a blank line, `<br /><br />`. Keep the three-line padding (`<td>`, content,
+`</td>`) that the surrounding cells use.
 
 Write each clip as its **own `Visual Description`**. **Link about 40% of the clips in the brief to
 their Frame link; leave the rest as the description only** (Mark, 2026-12-09). Count across the
@@ -195,8 +196,9 @@ whole brief, not per cell. Spend the links where they save the editor the most t
 and clips that sit at a timecode inside a longer file (`(@0:18)`).
 
 ```
-A — [Man closes eyes and exhales, visibly relieved with Mini against his jaw (@0:18)](https://next.frame.io/...)
-B — Man in cap holds device to ear, then gel-tip close-up
+[Man closes eyes and exhales, visibly relieved with Mini against his jaw (@0:18)](https://next.frame.io/...)
+
+Man in cap holds device to ear, then gel-tip close-up
 ```
 
 An unlinked clip must still be a real row in the collection, named exactly as it is there, so the
