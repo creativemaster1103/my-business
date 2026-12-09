@@ -1,5 +1,81 @@
 # Hoolest — business automations
 
+## B-roll Clip Match
+
+Automates: **give a Creative ID → every empty Visual cell in that brief is filled with real
+b-roll clips, each linked to its Frame.io view.**
+
+### Why
+
+The footage already exists. Hundreds of clips sit in Frame.io with written descriptions in
+Notion, and the editor's slowest step is remembering what is in there. Matching the shot list to
+the library is mechanical work a brief should arrive with already done.
+
+### How it runs
+
+```
+Creative ID (HPT149)
+      ↓  look up the brief, read its Product
+Mark Broll Collection  →  load the clip pool for that product
+      ↓
+brief HOOK/BODY/CTA tables  →  find Visual cells that are EMPTY
+      ↓  match 2-3 clips per beat, best first
+Notion  →  write into those cells only, linked to Frame.io
+```
+
+### Run it
+
+```
+/broll-clip-match HPT149
+```
+
+### The rule that overrides everything
+
+**A Visual cell with anything in it is never touched.** Not edited, not appended to, not
+relinked. Filled means done. The skill only ever writes into empty cells.
+
+### Clip pools
+
+Three databases under 🎬 Mark Broll Collection, all sharing one schema.
+
+| Brief Product | Draws from |
+|---|---|
+| Hoolest Mini | Broll Compilation + VeRelief & Mini Reactions |
+| VeRelief Prime | Broll Compilation + VeRelief & Mini Reactions |
+| PEMF Mini Max | Mini Max PEMF Broll **only** |
+| GABA Pouches | nothing exists — the skill stops and says so |
+
+**Mini and Prime share a pool** (Mark, 2026-12-03): the two handhelds read closely enough on
+camera, and the library is overwhelmingly tagged VeRelief Prime, so strict gating would starve
+every Mini brief. **PEMF never crosses, in either direction** — the loop looks nothing like the
+handheld.
+
+Note the brief says `PEMF Mini Max` and the clip rows say `Mini Max PEMF`. Transposed, easy to
+miss, and an equality check between them makes the PEMF library look empty.
+
+### When nothing matches
+
+The cell gets `⚠️ NEEDS FOOTAGE` plus one line on what to shoot. A stretched match is worse than
+an admitted gap — the gap gets fixed, the stretch gets cut. Those rows are also collected in the
+run report, which doubles as the shot list for the next shoot day.
+
+That marker fills the cell, so a later run skips it under the rule above. **Clear the cell in
+Notion to make the skill revisit a beat.**
+
+### Files
+
+| Path | What |
+|---|---|
+| `.claude/skills/broll-clip-match/SKILL.md` | The pipeline |
+| `.claude/skills/broll-clip-match/references/clip-library.md` | Notion IDs, what is in the library, description flags |
+| `config/broll-sources.yml` | Pools, aliases, options per cell |
+
+### Notion plan limit
+
+`notion-query-data-sources` **SQL mode is not available on this workspace** — it returns
+`entitlement_required`. Everything uses `mode: "rows"` with structured filters. The SQL snippets
+in `competitor-ad-swipe/references/notion-map.md` predate this and will not run.
+
 ## Competitor Ad Swipe
 
 Automates: **find competitor ads running 30+ days → extract the script → rewrite for
