@@ -120,8 +120,9 @@ it safely either. Report the count and leave them.
 
 ## 4. Match clips to beats
 
-Two to three options per cell, best first. The editor picks on the timeline; you cannot judge
-footage quality from a sentence, so options absorb your mistakes.
+**One or two clips per cell, depending on how long the beat's copy runs** (Mark, 2026-12-09). A
+short beat (a hook, or a line of about 15 words or fewer) gets one clip. A longer beat gets two.
+On a talking-head beat, the talking head carries the time, so give one cutaway. Best clip first.
 
 Read the row's **Copy/Text Overlay** (the VO and supers), its **Note**, and its **Block label**
 together. The label carries the beat's job — "1. The runaround", "5. The Mini", "6. CTA" — and
@@ -188,11 +189,19 @@ Anchored this way the match is unique, and an empty Note cell two columns over i
 Cells are inline-only: `<br />` between options, never a newline or a list. Keep the three-line
 padding (`<td>`, content, `</td>`) that the surrounding cells use.
 
-Format each option as the clip's **own `Visual Description`, linked to its Frame link**:
+Write each clip as its **own `Visual Description`**. **Link about 40% of the clips in the brief to
+their Frame link; leave the rest as the description only** (Mark, 2026-12-09). Count across the
+whole brief, not per cell. Spend the links where they save the editor the most time: the hooks,
+and clips that sit at a timecode inside a longer file (`(@0:18)`).
 
 ```
 A — [Man closes eyes and exhales, visibly relieved with Mini against his jaw (@0:18)](https://next.frame.io/...)
+B — Man in cap holds device to ear, then gel-tip close-up
 ```
+
+An unlinked clip must still be a real row in the collection, named exactly as it is there, so the
+editor can search the Mark Broll Collection in Notion for it. Add a line to the brief's Creative
+Brief Instruction saying so.
 
 Use the description verbatim from the library. Do not re-word it: the editor searches Frame.io on
 those exact strings, and a tidied-up description no longer finds the file.

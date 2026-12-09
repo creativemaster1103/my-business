@@ -62,9 +62,14 @@ product_tag_aliases:
     - "Mini Max PEMF"
     - "Mini Max PEMF + Hoolest Pro"
 
-# How many clip options go into each empty Visual cell, best first.
-options_per_cell: 3
-options_per_cell_min: 2
+# How many clips go into each empty Visual cell, best first (Mark, 2026-12-09):
+# 1 for a short beat (a hook, or ~15 words of copy or fewer), 2 for a longer one.
+options_per_cell: 2
+options_per_cell_min: 1
+
+# Share of the clips in a brief that carry their Frame link. The rest are written as the
+# clip's Visual Description only, so the editor finds them in the Notion collection.
+linked_share: 0.4
 
 # Written into a Visual cell when the library has nothing for that beat.
 # NOTE: this fills the cell, so a later run skips it. Clear the cell to force a re-match.

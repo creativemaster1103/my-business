@@ -22,8 +22,9 @@ whether or not a skill is running.
   cures anything.
 - No `#` inside script copy.
 - **Visual column clips come from the Mark Broll Collection in Notion.** Follow the
-  `broll-clip-match` skill: 2–3 clip options per beat, each the clip's own description linked to
-  its Frame.io file, and `⚠️ NEEDS FOOTAGE` where nothing fits. Hoolest Mini and VeRelief Prime
+  `broll-clip-match` skill: 1–2 clips per cell depending on how long the beat's copy runs, each
+  written as the clip's own description from the collection. Link about 40% of the clips to their
+  Frame.io file and leave the rest as the name only. Write `⚠️ NEEDS FOOTAGE` where nothing fits. Hoolest Mini and VeRelief Prime
   share one clip pool, so never write "Hoolest Mini footage only" or "no VeRelief Prime clips".
   PEMF Mini Max has its own pool, and GABA Pouches has none.
 
