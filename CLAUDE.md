@@ -21,6 +21,11 @@ whether or not a skill is running.
 - Scripts may say panic attack, stress and anxiety attack, as long as nothing claims the product
   cures anything.
 - No `#` inside script copy.
+- **Visual column clips come from the Mark Broll Collection in Notion.** Follow the
+  `broll-clip-match` skill: 2–3 clip options per beat, each the clip's own description linked to
+  its Frame.io file, and `⚠️ NEEDS FOOTAGE` where nothing fits. Hoolest Mini and VeRelief Prime
+  share one clip pool, so never write "Hoolest Mini footage only" or "no VeRelief Prime clips".
+  PEMF Mini Max has its own pool, and GABA Pouches has none.
 
 ## Notion
 
