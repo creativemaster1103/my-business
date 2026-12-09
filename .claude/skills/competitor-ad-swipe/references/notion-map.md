@@ -40,7 +40,7 @@ of rows.
 | `Concept Name` | title — a short descriptive name for the creative, house style, e.g. `Not Another Sleep Supplement`, `3 Signs Nervous System Never Shut Off`. **No em-dashes, no avatar suffix** — this string goes into filenames. |
 | `Creative ID` | **`HPT<nnn>`** — next in sequence. Always set it. |
 | `Category` | `Adaptation` (always — this is a competitor-derived brief) |
-| `Product` | `VeRelief Prime` |
+| `Product` | The product Mark chose for this recreation. **Ask every time** (Hoolest Mini, VeRelief Prime, PEMF Mini Max, GABA Pouches). Never default to VeRelief Prime or to the last product used. |
 | `Format` | `VID` |
 | `Status` | **`Ready for Visuals`** — always, once the script is on the page. `Conceptualizing` only for a row filed without a script (see step 4's fallback). |
 | `Strategist` | `Mark` |
