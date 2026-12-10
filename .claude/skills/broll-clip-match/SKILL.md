@@ -165,19 +165,24 @@ matches.
 
 ### When nothing fits
 
-A gap with no route is just a blocker. Name the route — Mark's rule, 2026-12-10:
+**Just write the instruction. Never write the warning** — Mark's rule, 2026-12-10. The editor
+does not need to be told the library came up empty; they need to know what to go and get. No
+`NO CLIP`, no `NEEDS FOOTAGE`, no explanation of what the library lacks. One line, same shape as
+a library pull:
 
 ```
-⚠️ NO CLIP → STOCK — <what to search for>
-⚠️ NO CLIP → GENERATE (Higgsfield) — <what to generate>
+Stock footage of <what to get>
+Higgsfield clip of <what to generate>
 ```
 
-**STOCK is the default.** The editor knows where to source stock images and video, so anything
-ordinary — supplement bottles, a city at night, a pill organiser — just needs naming.
+**Stock is the default.** The editor knows where to source stock images and video, so anything
+ordinary — supplement bottles, a dark bedroom, a journal and pen — just needs naming.
 
-**GENERATE on Higgsfield** when the shot is too complex or too specific to find: an unbranded
-version of a competitor product, a precise anatomical move, a scene that must match the brand's
-own set. Say why stock will not do it, so the choice is auditable.
+**Higgsfield** when the shot is too complex or too specific to find: an unbranded version of a
+competitor product, a precise anatomical move, a scene that must match the brand's own set.
+
+Keep the reason out of the cell — it goes in the report (step 6), where Mark reads it. That is
+the split: **the cell is an instruction, the report is the diagnosis.**
 
 Be honest about reaching for these. Some beats genuinely have no clip — HPT145 calls for a
 bloodwork tube and an ECG strip, and no amount of looking will find those in a vagus-nerve
@@ -228,8 +233,11 @@ Never widen the anchor until it matches something — that is how you overwrite 
 
 A short table: beat, what you put there, and why in a few words. Then:
 
-- every row you wrote `NEEDS FOOTAGE` into, and that clearing the cell is what makes a re-run
-  revisit it
+- every row that got a `Stock footage of` or `Higgsfield clip of` line instead of a clip, with
+  **why** the library could not serve it — the cell carries only the instruction, so the report is
+  the only place this is said. Consolidate: the same stock item often covers several beats or
+  several briefs, and one generated asset usually serves every beat that needs it
+- that clearing a cell is what makes a re-run revisit it
 - the count of rows skipped because Visual was already filled
 - the count skipped as wholly blank
 - anything you would have matched if the library had it — this is the shot list for the next shoot

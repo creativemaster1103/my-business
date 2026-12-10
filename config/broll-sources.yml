@@ -83,15 +83,17 @@ reject_description_terms:
   - selfie
 # Reaction clips (laughs, smiles, exhales, closes eyes) are fine — acting, not speaking.
 
-# Written into a Visual cell when the library has nothing for that beat. A gap with no
-# route is just a blocker, so name the route. Mark's rule, 2026-12-10.
-# STOCK is the default — the editor knows where to source stock images and video.
-# GENERATE when the shot is too complex or too specific to find, e.g. an unbranded version
-# of a competitor product. Say why stock will not do it.
+# Written into a Visual cell when the library has nothing for that beat. Write only the
+# INSTRUCTION — never a warning that no clip exists. Mark's rule, 2026-12-10: the editor
+# needs to know what to go and get, not that the library came up empty. The reason belongs
+# in the report to Mark, not in the cell.
+# Stock is the default — the editor knows where to source stock images and video.
+# Higgsfield when the shot is too complex or too specific to find, e.g. an unbranded
+# version of a competitor product, or a precise anatomical move.
 # NOTE: either fills the cell, so a later run skips it. Clear the cell to force a re-match.
-no_match_markers:
-  stock: "⚠️ NO CLIP → STOCK"
-  generate: "⚠️ NO CLIP → GENERATE (Higgsfield)"
+no_match_prefixes:
+  stock: "Stock footage of "
+  generate: "Higgsfield clip of "
 
 # Destination.
 video_brief_data_source: "collection://34b8fb5b-44b0-8029-8b87-000b98d7a19f"
