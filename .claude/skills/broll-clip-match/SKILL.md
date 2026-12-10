@@ -137,7 +137,13 @@ that job constrains the shot more than any keyword in the VO does.
 | Proof / reaction | **VeRelief & Mini Reactions** — that database exists for exactly this beat | A staged product shot |
 | CTA / end card | Product on clean background, unboxing, packaging | A talking head mid-sentence |
 
-**Four traps:**
+**B-roll is pure action. No talking.** Mark's rule, 2026-12-10. A clip whose description says
+*talks*, *explains*, *addressing*, *talking head* — or that is a *selfie* to camera — is not
+b-roll, it is someone else's piece to camera. Cut under a founder VO it reads as a mistake, and
+the lip-flap gives it away. Prefer *walks*, *holds*, *picks up*, *assembles*, *unboxes*, *closes
+eyes*. Reaction clips (laughs, smiles, exhales) are fine — that is acting, not speaking.
+
+**Five traps:**
 
 1. **Narrative order.** A clip of someone calm and smiling with the device belongs after the
    product beat, never in the problem beat above it. Matching on keywords alone puts the payoff
@@ -150,6 +156,8 @@ that job constrains the shot more than any keyword in the VO does.
    under two beats reads as a mistake even when both matches were reasonable.
 4. **Hook variations are different openings, not the same one.** 1A, 2A and 3A each get their own
    distinct clips. Handing all three the same options defeats the point of testing them.
+5. **Talking heads.** See the rule above the list — scan every description for speech verbs
+   before you assign it, not after.
 
 Prefer a clip whose description names the brief's own product. Within the shared Mini/Prime pool
 a cross-product clip is allowed, but when two clips are otherwise equal, take the one that
@@ -157,15 +165,24 @@ matches.
 
 ### When nothing fits
 
-Write the gap into the cell, where the editor will see it:
+A gap with no route is just a blocker. Name the route — Mark's rule, 2026-12-10:
 
 ```
-⚠️ NEEDS FOOTAGE — <one line on what to shoot or source>
+⚠️ NO CLIP → STOCK — <what to search for>
+⚠️ NO CLIP → GENERATE (Higgsfield) — <what to generate>
 ```
 
-Be honest about this. Some beats genuinely have no clip — HPT145 calls for a bloodwork tube and
-an ECG strip, and no amount of looking will find those in a vagus-nerve library. A stretched
-match is worse than an admitted gap, because the gap gets fixed and the stretch gets cut.
+**STOCK is the default.** The editor knows where to source stock images and video, so anything
+ordinary — supplement bottles, a city at night, a pill organiser — just needs naming.
+
+**GENERATE on Higgsfield** when the shot is too complex or too specific to find: an unbranded
+version of a competitor product, a precise anatomical move, a scene that must match the brand's
+own set. Say why stock will not do it, so the choice is auditable.
+
+Be honest about reaching for these. Some beats genuinely have no clip — HPT145 calls for a
+bloodwork tube and an ECG strip, and no amount of looking will find those in a vagus-nerve
+library. A stretched match is worse than an admitted gap, because the gap gets fixed and the
+stretch gets cut.
 
 > **This counts as filling the cell.** A later run sees text and skips it under the rule in the
 > header. To get the skill to revisit a beat, clear the cell in Notion first. Say this in the
@@ -179,7 +196,7 @@ match is worse than an admitted gap, because the gap gets fixed and the stretch 
 
 ```
 old_str:  <td>\n1. Who it's for\n</td>\n<td></td>
-new_str:  <td>\n1. Who it's for\n</td>\n<td>\nA — [desc](frame link)<br />B — [desc](frame link)\n</td>
+new_str:  <td>\n1. Who it's for\n</td>\n<td>\nA — Broll clip of [desc](frame link)<br />B — Broll clip of [desc](frame link)\n</td>
 ```
 
 `<td></td>` on its own matches dozens of places on the page — the empty Note cells among them.
@@ -188,11 +205,16 @@ Anchored this way the match is unique, and an empty Note cell two columns over i
 Cells are inline-only: `<br />` between options, never a newline or a list. Keep the three-line
 padding (`<td>`, content, `</td>`) that the surrounding cells use.
 
-Format each option as the clip's **own `Visual Description`, linked to its Frame link**:
+Format each option as **`Broll clip of ` + the clip's own `Visual Description`, linked to its
+Frame link**. Mark's wording, 2026-12-10 — it tells the editor at a glance that the cell is a
+library pull and not direction:
 
 ```
-A — [Man closes eyes and exhales, visibly relieved with Mini against his jaw (@0:18)](https://next.frame.io/...)
+A — Broll clip of [Man closes eyes and exhales, visibly relieved with Mini against his jaw (@0:18)](https://next.frame.io/...)
 ```
+
+A single option drops the letter: `Broll clip of [desc](link)`. The prefix sits outside the link
+so the link text stays the searchable description.
 
 Use the description verbatim from the library. Do not re-word it: the editor searches Frame.io on
 those exact strings, and a tidied-up description no longer finds the file.

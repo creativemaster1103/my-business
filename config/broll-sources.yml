@@ -66,9 +66,32 @@ product_tag_aliases:
 options_per_cell: 3
 options_per_cell_min: 2
 
-# Written into a Visual cell when the library has nothing for that beat.
-# NOTE: this fills the cell, so a later run skips it. Clear the cell to force a re-match.
-no_match_marker: "⚠️ NEEDS FOOTAGE"
+# Every clip written into a Visual cell is prefixed with this, outside the link, so the
+# editor can see at a glance that the cell is a library pull and not direction.
+# Mark's wording, 2026-12-10.  ->  A — Broll clip of [Visual Description](frame link)
+clip_prefix: "Broll clip of "
+
+# B-roll is pure action. A clip whose description says talks / explains / addressing /
+# talking head, or that is a selfie to camera, is NOT b-roll — it is someone else's piece
+# to camera, and the lip-flap under a VO gives it away. Mark's rule, 2026-12-10.
+reject_description_terms:
+  - talks
+  - talking
+  - explains
+  - explaining
+  - addressing
+  - selfie
+# Reaction clips (laughs, smiles, exhales, closes eyes) are fine — acting, not speaking.
+
+# Written into a Visual cell when the library has nothing for that beat. A gap with no
+# route is just a blocker, so name the route. Mark's rule, 2026-12-10.
+# STOCK is the default — the editor knows where to source stock images and video.
+# GENERATE when the shot is too complex or too specific to find, e.g. an unbranded version
+# of a competitor product. Say why stock will not do it.
+# NOTE: either fills the cell, so a later run skips it. Clear the cell to force a re-match.
+no_match_markers:
+  stock: "⚠️ NO CLIP → STOCK"
+  generate: "⚠️ NO CLIP → GENERATE (Higgsfield)"
 
 # Destination.
 video_brief_data_source: "collection://34b8fb5b-44b0-8029-8b87-000b98d7a19f"
