@@ -143,7 +143,7 @@ b-roll, it is someone else's piece to camera. Cut under a founder VO it reads as
 the lip-flap gives it away. Prefer *walks*, *holds*, *picks up*, *assembles*, *unboxes*, *closes
 eyes*. Reaction clips (laughs, smiles, exhales) are fine — that is acting, not speaking.
 
-**Five traps:**
+**Six traps:**
 
 1. **Narrative order.** A clip of someone calm and smiling with the device belongs after the
    product beat, never in the problem beat above it. Matching on keywords alone puts the payoff
@@ -158,6 +158,13 @@ eyes*. Reaction clips (laughs, smiles, exhales) are fine — that is acting, not
    distinct clips. Handing all three the same options defeats the point of testing them.
 5. **Talking heads.** See the rule above the list — scan every description for speech verbs
    before you assign it, not after.
+6. **A Problem Aware (B) brief bars the device from its hooks, and that bars the whole library.**
+   HPT170 says "the hooks never name Hoolest Mini, in VO or on screen," and its first three body
+   blocks each say "No device on screen yet." Every clip in the collection has the device in
+   frame, so no library clip can legally open that ad. Read the brief's awareness line *before*
+   you start matching hooks: when the product is held back until Product Block (Intro), every
+   hook cell is a stock or Higgsfield instruction, and that is the right answer, not a failure to
+   find something.
 
 Prefer a clip whose description names the brief's own product. Within the shared Mini/Prime pool
 a cross-product clip is allowed, but when two clips are otherwise equal, take the one that
